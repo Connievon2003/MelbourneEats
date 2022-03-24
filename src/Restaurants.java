@@ -8,15 +8,17 @@ public class Restaurants {
 	private ArrayList<ArrayList<String>> restaurantL;
 	private HashMap<String,String> restCategoriesMap;
 
-	public Restaurants(){
+	public Restaurants() throws IOException{
 		this.restaurantL = new ArrayList<>();
 		this.restCategoriesMap = new HashMap<>();
+		restaurantList();
+		categoriesMap(this.restaurantL);
 	}
+	
     ArrayList<ArrayList<String>> restaurantList() throws IOException {
 		
 		List<String> txtArrayL = new ArrayList<>();
         try {
-
         	// load the data from file into an array list.
         	txtArrayL = Files.readAllLines(Paths.get("Restaurants.txt"));
 
@@ -39,7 +41,6 @@ public class Restaurants {
 	}
 
 	HashMap<String, String> categoriesMap(ArrayList<ArrayList<String>> restaurantL2) {
-		
 			int i, j; 
 			for (i = 0; i < restaurantL2.size(); i++){
 				for (j = 0; j < restaurantL2.get(i).size(); j++){
@@ -59,16 +60,16 @@ public class Restaurants {
 		return this.restCategoriesMap;
 	}
 	
-    public static void main(String[] args) throws IOException {
+    public static void main(String[] args) throws IOException{
 		Restaurants r = new Restaurants();
 		//System.out.println();
-    	System.out.println(r.restaurantList());
+    	//System.out.println(r.restaurantList());
 		//System.out.println();
-		System.out.println(r.getRestaurantL());
+		//System.out.println(r.getRestaurantL());
 		//System.out.println();
-		System.out.println(r.categoriesMap(r.restaurantL));
+		//System.out.println(r.categoriesMap(r.restaurantL));
 		//System.out.println();
-		System.out.println(r.getRestCategoriesMap());
+		//System.out.println(r.getRestCategoriesMap());
 		  
     }
 }

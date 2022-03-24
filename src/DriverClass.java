@@ -1,11 +1,17 @@
+import java.io.IOException;
 import java.io.PrintStream;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class DriverClass {
     private static Scanner sc = new Scanner(System.in);
+
+    //public DriverClass() throws IOException{
+    //    Restaurants r = new Restaurants();
+    //}
     
-    public static void mainMenu(){
+    
+    public static void mainMenu() throws IOException{
         PrintStream out = System.out;
         int selection;
         do {
@@ -43,7 +49,7 @@ public class DriverClass {
         sc.close();
     }
 
-    public static String searchCat(){
+    public static String searchCat() throws IOException{
         
         PrintStream out = System.out;
         int selection;
@@ -78,11 +84,10 @@ public class DriverClass {
         return option;
     }
 
-    public static void selectRest(String option){
+    public static void selectRest(String option) throws IOException{
         Restaurants r = new Restaurants();
         Map<String,String> catMap = new HashMap<>();
         catMap.putAll(r.getRestCategoriesMap());
-        System.out.println(catMap);
         
         AtomicInteger i = new AtomicInteger(1);
         catMap.forEach ((key, value) -> {
@@ -90,14 +95,14 @@ public class DriverClass {
                 System.out.println("   " + i.getAndIncrement() + ") " + key);
             }
         });
-        System.out.println("   " + i.get() + " Go To main menu");
+        System.out.println("   " + i.get() + ") Go To main menu");
 
     }
-    public static void main(String[] args){
+    public static void main(String[] args) throws IOException{
         System.out.println();
         System.out.println("Welcome to Melbourne Eats");
         mainMenu();
-       
+        
     }
 }
 
