@@ -96,23 +96,14 @@ public class DriverClass2 {
 
         System.out.println("Please select: ");
         selection = Integer.parseInt(sc.nextLine());
+        menus(selection);
         return selection;
     }
 
     public static int searchByRest() throws IOException{
         Restaurants2 r = new Restaurants2();
         
-        //Object cloneList = r.getRestNames();
-        //ArrayList<String> restNames = (ArrayList<String>)cloneList;
-        //Collections.copy(r.getRestNames(), restNames);
-        //ArrayList<String> restNames = new ArrayList<>(r.getRestNames);
-        //List<String> restNames = new ArrayList<>();
-        //restNames.add(r.getRestNames());
-        //List<String> restNames = new ArrayList<>(r.getRestNames().size());
-        //Collections.copy(restNames, r.getRestNames());
-        //List<String> restNames = r.collect(Collectors.toList());
         java.util.List<String> restNames = List.copyOf(r.getRestNames());
-        System.out.println(restNames);
 
         String option;
         int selection;  
@@ -126,20 +117,31 @@ public class DriverClass2 {
         out.println("> Select from matching list");
         out.println(lines);
 
-        int i = 0;
+        AtomicInteger i = new AtomicInteger(1);
+        for(String names : restNames){
+            if (names.contains(option)){
+                out.println("   " + i.getAndIncrement() + ")" + names); 
+            }
+        }
+        /*int i = 0;
         while( i < restNames.size()){
-            if (option.equalsIgnoreCase(restNames.get(i))){
+            if (restNames.get(i).contains(option)){
                 out.println("   " + (i + 1) + ")" + restNames.get(i)); 
                 i++;
             }
-        }
-        out.println("   " + (i + 1) + " Go to main menu");
-
+        }*/
+        
+        out.println("   " + i.get() + ") Go to main menu");
         out.println("Please select: ");
         selection = Integer.parseInt(sc.nextLine());
+        menus(selection);
         return selection;
+        
     }
     
+    public static void menus(int selection) {
+        System.out.println("Menus");
+    }
     public static void main(String[] args) throws IOException{
         System.out.println();
         System.out.println("Welcome to Melbourne Eats");
