@@ -46,8 +46,8 @@ public class Restaurants2 {
 			int i, j; 
 			for (i = 0; i < restaurantL2.size(); i++){
 				for (j = 0; j < restaurantL2.get(i).size(); j++){
-					String key = restaurantL2.get(i).get(0);
-					String value = restaurantL2.get(i).get(1);
+					String key = restaurantL2.get(i).get(0).replaceAll("\\s+", "");
+					String value = restaurantL2.get(i).get(1).replaceAll("\\s+", "");
 					restCategoriesMap.put(key, value);
 				}
 			}
@@ -84,7 +84,7 @@ public class Restaurants2 {
 		//System.out.println();
 		//System.out.println(r.categoriesMap(r.restaurantL));
 		//System.out.println();
-		//System.out.println(r.getRestCategoriesMap());
+		System.out.println(r.getRestCategoriesMap());
 		//System.out.println(r.getRestNames());
     }
 }

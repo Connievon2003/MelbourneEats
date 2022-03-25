@@ -80,27 +80,30 @@ public class DriverClass2 {
             
     }
 
-    public static int selectRestCat(String option) throws IOException{
+    public static void selectRestCat(String option) throws IOException{
         Restaurants2 r = new Restaurants2();
         Map<String,String> catMap = new HashMap<>();
         catMap.putAll(r.getRestCategoriesMap());
-        int selection;
+        int position;
         
         AtomicInteger i = new AtomicInteger(1);
+        List<String> namesPositions = new ArrayList<>();
         catMap.forEach ((key, value) -> {
             if (Objects.equals(value, option)){
                 System.out.println("   " + i.getAndIncrement() + ") " + key);
+                namesPositions.add(key);
             }
         });
         System.out.println("   " + i.get() + ") Go To main menu");
 
         System.out.println("Please select: ");
-        selection = Integer.parseInt(sc.nextLine());
-        menus(selection);
-        return selection;
+        position = Integer.parseInt(sc.nextLine());
+        
+        menus(namesPositions.get(position - 1));
+        //return selection;
     }
 
-    public static int searchByRest() throws IOException{
+    public static void searchByRest() throws IOException{
         Restaurants2 r = new Restaurants2();
         
         java.util.List<String> restNames = List.copyOf(r.getRestNames());
@@ -117,30 +120,45 @@ public class DriverClass2 {
         out.println("> Select from matching list");
         out.println(lines);
 
+        ArrayList<String> namesPositions = new ArrayList<>();
         AtomicInteger i = new AtomicInteger(1);
+        //Pattern pattern = Pattern.compile(option,Pattern.CASE_INSENSITIVE);
         for(String names : restNames){
             if (names.contains(option)){
-                out.println("   " + i.getAndIncrement() + ")" + names); 
+            //if(pattern.matcher(names).find()){
+                out.println("   " + i.getAndIncrement() + ")" + names);
+                namesPositions.add(names);
             }
         }
-        /*int i = 0;
-        while( i < restNames.size()){
-            if (restNames.get(i).contains(option)){
-                out.println("   " + (i + 1) + ")" + restNames.get(i)); 
-                i++;
-            }
-        }*/
-        
         out.println("   " + i.get() + ") Go to main menu");
         out.println("Please select: ");
         selection = Integer.parseInt(sc.nextLine());
-        menus(selection);
-        return selection;
+        menus(namesPositions.get(selection));
+        //return selection;
         
     }
     
-    public static void menus(int selection) {
-        System.out.println("Menus");
+    public static void menus(String selection) throws IOException {
+        
+        Restaurants2 r = new Restaurants2();
+        java.util.List<ArrayList<String>> restList = List.copyOf(r.getRestaurantL());
+
+        ArrayList<String> selectedRestaurant = new ArrayList<>();
+        for (int i = 0; i < restList.size(); i++){
+            if (restList.get(i).get(0).matches(selection)){
+                selectedRestaurant.addAll(restList.get(i));
+
+            }
+        }
+
+        
+        /*for (String restaurant : restList){
+            if (restList.contains(selection)){
+            if (restaurant.matches(selection)){
+                selectedRestaurant.addAll(restaurant);
+            }
+        }*/
+
     }
     public static void main(String[] args) throws IOException{
         System.out.println();
