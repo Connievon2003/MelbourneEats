@@ -96,11 +96,9 @@ public class DriverClass2 {
         });
         System.out.println("   " + i.get() + ") Go To main menu");
 
-        System.out.println("Please select: ");
+        System.out.print("Please select: ");
         position = Integer.parseInt(sc.nextLine());
-        
         menus(namesPositions.get(position - 1));
-        //return selection;
     }
 
     public static void searchByRest() throws IOException{
@@ -126,15 +124,14 @@ public class DriverClass2 {
         for(String names : restNames){
             if (names.contains(option)){
             //if(pattern.matcher(names).find()){
-                out.println("   " + i.getAndIncrement() + ")" + names);
+                out.println("   " + i.getAndIncrement() + ") " + names);
                 namesPositions.add(names);
             }
         }
         out.println("   " + i.get() + ") Go to main menu");
-        out.println("Please select: ");
+        out.print("Please select: ");
         selection = Integer.parseInt(sc.nextLine());
-        menus(namesPositions.get(selection));
-        //return selection;
+        menus(namesPositions.get(selection - 1));
         
     }
     
@@ -142,22 +139,19 @@ public class DriverClass2 {
         
         Restaurants2 r = new Restaurants2();
         java.util.List<ArrayList<String>> restList = List.copyOf(r.getRestaurantL());
-
+        
         ArrayList<String> selectedRestaurant = new ArrayList<>();
         for (int i = 0; i < restList.size(); i++){
             if (restList.get(i).get(0).matches(selection)){
                 selectedRestaurant.addAll(restList.get(i));
-
             }
         }
-
-        
-        /*for (String restaurant : restList){
-            if (restList.contains(selection)){
-            if (restaurant.matches(selection)){
-                selectedRestaurant.addAll(restaurant);
-            }
+        /*if (selection == selectedRestaurant.size()){
+            mainMenu();
+        } else{
+            System.out.println(selectedRestaurant); 
         }*/
+        System.out.println(selectedRestaurant);
 
     }
     public static void main(String[] args) throws IOException{
