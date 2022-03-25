@@ -31,7 +31,7 @@ public class DriverClass2 {
                     searchByRest();
                     break;
                 case 3:
-                checkout(selection, products, prices);
+                checkout();
                     break;
                 case 4:
                     out.println("Exiting the program...");
@@ -154,10 +154,14 @@ public class DriverClass2 {
     public static void menus(String restname) throws IOException {
         
         Restaurants2 r = new Restaurants2();
+        Discounts d = new Discounts();
         java.util.List<ArrayList<String>> restList = List.copyOf(r.getRestaurantL());
         PrintStream out = System.out;
         String lines = "-".repeat(54);
         int selection;
+        int amount;
+        //String menuItem;
+        Double itemPrice;
         
         ArrayList<String> selectedRestaurant = new ArrayList<>();
         for (int i = 0; i < restList.size(); i++){
@@ -166,14 +170,12 @@ public class DriverClass2 {
             }
         }
         List<String> productList = new ArrayList<>();
-        List<String> pricesList = new ArrayList<>();
         HashMap<String,Double> menuPricesMap = new HashMap<>();
         for (int i = 2; i < selectedRestaurant.size(); i++){
             String menu = selectedRestaurant.get(i).replaceAll("[-$].*","");
             String prices = selectedRestaurant.get(i).replaceAll("^.*[-$]","");
             menuPricesMap.put(menu, Double.parseDouble(prices));
             productList.add(menu);
-            pricesList.add(prices);
         }
 
         AtomicInteger j = new AtomicInteger(1);
@@ -187,6 +189,7 @@ public class DriverClass2 {
             out.printf("   %-1d)%-33s$%4.2f%n", number, key, value);    
         });
         out.println("   " + j.get() + ") No more");
+
         out.print("Please select: ");
         selection = (Integer.parseInt(sc.nextLine()) - 1);
         } while (selection != j.get());
@@ -194,9 +197,20 @@ public class DriverClass2 {
         if (selection == j.get()){
             mainMenu();
         }
+
+        out.print("Please enter amount: ");
+        amount = Integer.parseInt(sc.nextLine());
+
+        //menuItem = productList.get(selection);
+        itemPrice = menuPricesMap.get(productList.get(selection));
+        d.setPrice(itemPrice);
+        d.setAmount(amount);
+
+        //return itemPrice;
     }
 
-    public static void checkout(int selection, ArrayList<String> products, ArrayList<Double> prices) throws IOException{
+    public static void checkout() throws IOException{
+        //Double itemPrice = menus(restname);
         System.out.println("Checkout");
     }
 
