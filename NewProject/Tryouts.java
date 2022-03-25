@@ -58,4 +58,5 @@ public class Tryouts {
 [Kata Kita, Restaurant, Slow-cooked Madura duck-$20.00, Javanese Fried Rice-$15.00, Rolled Balinese Chicken-$14.00, Iced Coffee-$5.50], 
 [Pondok Nasi Bakar Melbourne, Fast food, Beef Rendang-$12.90, Grilled Fish-$15.00, Smashed Grilled Beef Ribs-$15.00, Iced Lemon Tea-$3.50]]
 {Kedai Satay= Restaurant, Meetbowl=Restaurant, Salero Kito=Fast food, Kata Kita=Restaurant, Moeders R.=Restaurant, Pondok Nasi Bakar Melbourne=Fast food, Holly Cow=Fast food, Tea House=Cafe, Chicken King=Fast food, Warung Coffee=Cafe, Burger King=Fast food, Just Salads R.=Restaurant}
+
 */
