@@ -33,12 +33,19 @@ public class Restaurants2 {
 			
 			String restIndividual = txtArrayL.get(i);
 			String [] restIndividualSplit = restIndividual.split(",");
-			for(int j = 0; j < restIndividualSplit.length; j++){
-				restIndividualSplit[i] = restIndividualSplit[i].replaceAll("\\s+", "");
-			}
+			/*String [] newArrayNoSpaces = new String[restIndividualSplit.length];
+			for(int j = 0; j < newArrayNoSpaces.length; j++){
+				newArrayNoSpaces[j] = restIndividualSplit[j].replaceAll("\\s+", "");
+			}*/
 			ArrayList<String> temp = new ArrayList<>(Arrays.asList(restIndividualSplit));
 			temp.remove(2);
-			restaurantL.add(temp);
+			//Funciona pero las palabras todas quedan pegadas
+			ArrayList<String> tempNoSpaces = new ArrayList<>();
+			for(int j = 0; j < temp.size(); j++){
+				String tempNew = temp.get(j).replaceAll("\\s+", "");
+				tempNoSpaces.add(tempNew);
+			}
+			restaurantL.add(tempNoSpaces);
 		
 		}
 		return restaurantL;
@@ -49,8 +56,8 @@ public class Restaurants2 {
 			int i, j; 
 			for (i = 0; i < restaurantL2.size(); i++){
 				for (j = 0; j < restaurantL2.get(i).size(); j++){
-					String key = restaurantL2.get(i).get(0);//.replaceAll("\\s+", "");
-					String value = restaurantL2.get(i).get(1);//.replaceAll("\\s+", "");
+					String key = restaurantL2.get(i).get(0);
+					String value = restaurantL2.get(i).get(1);
 					restCategoriesMap.put(key, value);
 				}
 			}
@@ -81,11 +88,11 @@ public class Restaurants2 {
     public static void main(String[] args) throws IOException{
 		Restaurants2 r = new Restaurants2();
 		//System.out.println();
-    	System.out.println(r.restaurantList());
+    	//System.out.println(r.restaurantList());
 		//System.out.println();
 		//System.out.println(r.getRestaurantL());
 		//System.out.println();
-		//System.out.println(r.categoriesMap(r.restaurantL));
+		System.out.println(r.categoriesMap(r.restaurantL));
 		//System.out.println();
 		//System.out.println(r.getRestCategoriesMap());
 		//System.out.println(r.getRestNames());
