@@ -160,7 +160,6 @@ public class DriverClass2 {
         String lines = "-".repeat(54);
         int selection;
         int amount;
-        //String menuItem;
         Double itemPrice;
         
         ArrayList<String> selectedRestaurant = new ArrayList<>();
@@ -201,16 +200,14 @@ public class DriverClass2 {
         out.print("Please enter amount: ");
         amount = Integer.parseInt(sc.nextLine());
 
-        //menuItem = productList.get(selection);
         itemPrice = menuPricesMap.get(productList.get(selection));
         d.setPrice(itemPrice);
         d.setAmount(amount);
-
-        //return itemPrice;
     }
 
     public static void checkout() throws IOException{
-        //Double itemPrice = menus(restname);
+
+        
         System.out.println("Checkout");
     }
 
