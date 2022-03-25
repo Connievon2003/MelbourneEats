@@ -33,19 +33,9 @@ public class Restaurants2 {
 			
 			String restIndividual = txtArrayL.get(i);
 			String [] restIndividualSplit = restIndividual.split(",");
-			/*String [] newArrayNoSpaces = new String[restIndividualSplit.length];
-			for(int j = 0; j < newArrayNoSpaces.length; j++){
-				newArrayNoSpaces[j] = restIndividualSplit[j].replaceAll("\\s+", "");
-			}*/
 			ArrayList<String> temp = new ArrayList<>(Arrays.asList(restIndividualSplit));
 			temp.remove(2);
-			//Funciona pero las palabras todas quedan pegadas
-			ArrayList<String> tempNoSpaces = new ArrayList<>();
-			for(int j = 0; j < temp.size(); j++){
-				String tempNew = temp.get(j).replaceAll("\\s+", "");
-				tempNoSpaces.add(tempNew);
-			}
-			restaurantL.add(tempNoSpaces);
+			restaurantL.add(temp);
 		
 		}
 		return restaurantL;
@@ -57,7 +47,7 @@ public class Restaurants2 {
 			for (i = 0; i < restaurantL2.size(); i++){
 				for (j = 0; j < restaurantL2.get(i).size(); j++){
 					String key = restaurantL2.get(i).get(0);
-					String value = restaurantL2.get(i).get(1);
+					String value = restaurantL2.get(i).get(1).replaceAll("\\s+", "");
 					restCategoriesMap.put(key, value);
 				}
 			}
