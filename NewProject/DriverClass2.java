@@ -87,11 +87,11 @@ public class DriverClass2 {
         int selection;
         
         AtomicInteger i = new AtomicInteger(1);
-        List<String> namesPositions = new ArrayList<>();
+        List<String> restNamesPositions = new ArrayList<>();
         catMap.forEach ((key, value) -> {
             if (Objects.equals(value, option)){
                 System.out.println("   " + i.getAndIncrement() + ") " + key);
-                namesPositions.add(key);
+                restNamesPositions.add(key);
             }
         });
         System.out.println("   " + i.get() + ") Go To main menu");
@@ -99,13 +99,15 @@ public class DriverClass2 {
         System.out.print("Please select: ");
         selection = (Integer.parseInt(sc.nextLine()) - 1);
         if (selection < i.get()){
-            menus(namesPositions.get(selection));
+            restMenus();
+            r.setRestNamePrice(restNamesPositions.get(selection));
+            
         }
         else if (selection == i.get()){
             mainMenu();
         }
         else {
-            System.out.println("Please select a number from the options");
+            System.out.println("Please select a number from the available options");
         }
     }
 
@@ -126,21 +128,22 @@ public class DriverClass2 {
         out.println("> Select from matching list");
         out.println(lines);
 
-        ArrayList<String> namesPositions = new ArrayList<>();
+        ArrayList<String> restNamesPositions = new ArrayList<>();
         AtomicInteger i = new AtomicInteger(1);
         //Pattern pattern = Pattern.compile(option,Pattern.CASE_INSENSITIVE);
         for(String names : restNames){
             if (names.contains(option)){
             //if(pattern.matcher(names).find()){
                 out.println("   " + i.getAndIncrement() + ") " + names);
-                namesPositions.add(names);
+                restNamesPositions.add(names);
             }
         }
         out.println("   " + i.get() + ") Go to main menu");
         out.print("Please select: ");
         selection = (Integer.parseInt(sc.nextLine()) - 1);
         if (selection < i.get()){
-            menus(namesPositions.get(selection));
+            r.setRestNamePrice(restNamesPositions.get(selection));
+            restMenus();
         }
         else if (selection == i.get()){
             mainMenu();
@@ -151,49 +154,39 @@ public class DriverClass2 {
         
     }
     
-    public static void menus(String restname) throws IOException {
+    public static void restMenus() throws IOException {
         
         Restaurants2 r = new Restaurants2();
-        Discounts d = new Discounts();
-        java.util.List<ArrayList<String>> restList = List.copyOf(r.getRestaurantL());
+        String selectedRestName = r.getRestNamePrice();
+        Billing d = new Billing(selectedRestName);
         PrintStream out = System.out;
         String lines = "-".repeat(54);
         int selection;
         int amount;
         Double itemPrice;
+        ArrayList<String> productList = new ArrayList<>();
+        Map<String,Double> menuPricesMap = new HashMap<>();
         
-        ArrayList<String> selectedRestaurant = new ArrayList<>();
-        for (int i = 0; i < restList.size(); i++){
-            if (restList.get(i).get(0).matches(restname)){
-                selectedRestaurant.addAll(restList.get(i));
-            }
-        }
-        List<String> productList = new ArrayList<>();
-        HashMap<String,Double> menuPricesMap = new HashMap<>();
-        for (int i = 2; i < selectedRestaurant.size(); i++){
-            String menu = selectedRestaurant.get(i).replaceAll("[-$].*","");
-            String prices = selectedRestaurant.get(i).replaceAll("^.*[-$]","");
-            menuPricesMap.put(menu, Double.parseDouble(prices));
-            productList.add(menu);
-        }
+        menuPricesMap.putAll(r.getMenuPricesMap());
 
-        AtomicInteger j = new AtomicInteger(1);
+        AtomicInteger i = new AtomicInteger(1);
         do{
         out.println(lines);
-        out.println("> Select a food item from " + restname);
+        out.println("> Select a food item from " + selectedRestName);
         out.println(lines);
 
         menuPricesMap.forEach ((key, value) -> {
-            int number = j.getAndIncrement();
-            out.printf("   %-1d)%-33s$%4.2f%n", number, key, value);    
+            int number = i.getAndIncrement();
+            out.printf("   %-1d)%-33s$%4.2f%n", number, key, value);
+            productList.add(key);
         });
-        out.println("   " + j.get() + ") No more");
+        out.println("   " + i.get() + ") No more");
 
         out.print("Please select: ");
         selection = (Integer.parseInt(sc.nextLine()) - 1);
-        } while (selection != j.get());
+        } while (selection != i.get());
 
-        if (selection == j.get()){
+        if (selection == i.get()){
             mainMenu();
         }
 
