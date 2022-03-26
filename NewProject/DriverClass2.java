@@ -31,7 +31,7 @@ public class DriverClass2 {
                     searchByRest();
                     break;
                 case 3:
-                checkout();
+                    System.out.println("still no checkout");;
                     break;
                 case 4:
                     out.println("Exiting the program...");
@@ -99,8 +99,8 @@ public class DriverClass2 {
         System.out.print("Please select: ");
         selection = (Integer.parseInt(sc.nextLine()) - 1);
         if (selection < i.get()){
-            restMenus();
-            r.setRestNamePrice(restNamesPositions.get(selection));
+            restMenus(restNamesPositions.get(selection));
+            //r.setRestNamePrice(restNamesPositions.get(selection));
             
         }
         else if (selection == i.get()){
@@ -142,8 +142,8 @@ public class DriverClass2 {
         out.print("Please select: ");
         selection = (Integer.parseInt(sc.nextLine()) - 1);
         if (selection < i.get()){
-            r.setRestNamePrice(restNamesPositions.get(selection));
-            restMenus();
+            //r.setRestNamePrice(restNamesPositions.get(selection));
+            restMenus(restNamesPositions.get(selection));
         }
         else if (selection == i.get()){
             mainMenu();
@@ -154,25 +154,39 @@ public class DriverClass2 {
         
     }
     
-    public static void restMenus() throws IOException {
+    public static void restMenus(String selectedRestaurant) throws IOException {
         
         Restaurants2 r = new Restaurants2();
-        String selectedRestName = r.getRestNamePrice();
-        Billing d = new Billing(selectedRestName);
+        Billing b = new Billing(selectedRestaurant);
+        b.selectMenus();
+        java.util.List<ArrayList<String>> restList = List.copyOf(r.getRestaurantL());
         PrintStream out = System.out;
         String lines = "-".repeat(54);
         int selection;
         int amount;
         Double itemPrice;
-        ArrayList<String> productList = new ArrayList<>();
-        Map<String,Double> menuPricesMap = new HashMap<>();
-        
-        menuPricesMap.putAll(r.getMenuPricesMap());
+        String product;
+
+        ArrayList<String> restaurant = new ArrayList<>();
+        HashMap<String,Double> menuPricesMap = new HashMap<>();
+        for (int i = 0; i < restList.size(); i++){
+            if (restList.get(i).get(0).matches(selectedRestaurant)){
+                restaurant.addAll(restList.get(i));
+            }
+        }
+        List<String> productList = new ArrayList<>();
+
+        for (int i = 2; i < restaurant.size(); i++){
+            String menu = restaurant.get(i).replaceAll("[-$].*","");
+            Double prices = Double.parseDouble(restaurant.get(i).replaceAll("^.*[-$]",""));
+            menuPricesMap.put(menu,prices);
+            productList.add(menu);
+        }
 
         AtomicInteger i = new AtomicInteger(1);
         do{
         out.println(lines);
-        out.println("> Select a food item from " + selectedRestName);
+        out.println("> Select a food item from " + selectedRestaurant);
         out.println(lines);
 
         menuPricesMap.forEach ((key, value) -> {
@@ -194,14 +208,16 @@ public class DriverClass2 {
         amount = Integer.parseInt(sc.nextLine());
 
         itemPrice = menuPricesMap.get(productList.get(selection));
-        d.setPrice(itemPrice);
-        d.setAmount(amount);
+        product = productList.get(selection);
+        
+        b.setPrice(itemPrice);    
+        b.setProduct(product);
+        b.setAmount(amount);
     }
 
-    public static void checkout() throws IOException{
-
-        
-        System.out.println("Checkout");
+    public static void checkout(int amount, double price, String product) throws IOException{
+        Billing b = new Billing(amount, price, product);
+        //b.totalBilling();
     }
 
     public static void main(String[] args) throws IOException{

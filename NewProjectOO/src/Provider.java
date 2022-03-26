@@ -9,7 +9,7 @@ import java.util.List;
 public class Provider {
     private ArrayList<ArrayList<String>> restaurantL;
 
-    private Provider() throws IOException{
+    private Provider(ArrayList<ArrayList<String>> restaurantL) throws IOException{
         this.restaurantL = new ArrayList<>();
         restaurantList();
     }
@@ -37,5 +37,9 @@ public class Provider {
 		}
 		return restaurantL;
 		
+	}
+
+    public List<ArrayList<String>> getRestaurantL(){
+		return this.restaurantL;
 	}
 }
