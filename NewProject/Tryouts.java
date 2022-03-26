@@ -34,14 +34,37 @@ public class Tryouts {
             //menuPricesMap.put(menu, prices);
         }
 
-        System.out.println("First ArrayList: "+ namesPositions);
-        System.out.println("Second ArrayList: "+ namesPositions2);
-        System.out.println("Menu HashMap: "+ menuPricesMap);
+        //System.out.println("First ArrayList: "+ namesPositions);
+        //System.out.println("Second ArrayList: "+ namesPositions2);
+        //System.out.println("Menu HashMap: "+ menuPricesMap);
         //Doesn't work
         //namesPositions2 = ((ArrayList)namesPositions.clone()).replaceAll("\\s+", " ");
         //namesPositions2 = namesPositions.replaceAll("\\s+", " ");
 
-    }
+        //List<String> txtArray = new ArrayList<>();
+       // List<String> discounts = new ArrayList<>();
+
+        String txtArray = "[0,10),0%, [10,20),10%, [20,300,15%, [30,0,20%, 2,50%";
+        //for (int j = 0; j < txtArray.size(); j++ ){
+            //String cleanedNum = txtArray.get(j).replaceAll("\\s+", "");
+            String cleanedNum = txtArray.replaceAll("\\s+", "");
+            String cleanedNum1 = cleanedNum.replaceAll("[^0-9,$]", "");
+            //String cleanedNum2 = cleanedNum1.replaceAll(",","-");
+            //discounts.add(cleanedNum1);
+            String [] array = cleanedNum1.split(",");
+            array[7] = "30";
+            ArrayList<String> discounts = new ArrayList<>(Arrays.asList(array));
+            String disc1 = discounts.get((discounts.size())-2);
+            String disc2 = discounts.get((discounts.size())-1);
+            discounts.add(disc1 + "," + disc2);
+        //}
+
+
+        System.out.println(discounts);
+        //for (int j = 0; j < array.length; j++ ){
+        //    System.out.println(array[j]);
+        }
+    
     
 }
 /*
