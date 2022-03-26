@@ -194,14 +194,14 @@ public class DriverClass2 {
 
         out.print("Please select: ");
         selection = (Integer.parseInt(sc.nextLine()) - 1);
+        out.print("Please enter amount: ");
+        amount = Integer.parseInt(sc.nextLine());
+        
         } while (selection != i.get());
 
         if (selection == i.get()){
             mainMenu();
         }
-
-        out.print("Please enter amount: ");
-        amount = Integer.parseInt(sc.nextLine());
 
         itemPrice = menuPricesMap.get(productList.get(selection));
         product = productList.get(selection);
@@ -219,6 +219,39 @@ public class DriverClass2 {
     public static void checkout() throws IOException{
         Billing b = new Billing();
         b.totalBilling();
+        double orderPrice;
+        double deliveryFee;
+        double discount;
+        double totalFinal;
+
+        String lines = "-".repeat(54);
+        System.out.println(lines);
+        System.out.println("You have ordered the following items");
+        System.out.println(lines);
+
+        /* Loop over RestaurantObject ArrayList
+           RestaurantName
+         * hashMap amount  hashMap product         $totalProduct
+         * deliveryFee
+         */
+
+        /*orderprice = sum totalProduct all rest
+          delivery fee = sum deliveryFee all rest
+          discount
+          Total to pay = (orderprice + deliveryfee) - discount
+         * 
+         */
+
+        System.out.println(lines);
+        System.out.printf("%-20s$%18.2f%n", "Order price:", orderPrice);
+        System.out.printf("%-20s$%18.2f%n", "Delivery Fee:", deliveryFee);
+        System.out.printf("%-20s$%18.2f%n", "You have saved:", discount);
+        System.out.printf("%-20s$%18.2f%n", "Total amount to pay:", totalFinal);
+        System.out.println(lines);
+        System.out.println("Thanks for ordering with Melbourne Eats. Enjoy your meal.");
+        
+
+        
     }
 
     public static void main(String[] args) throws IOException{

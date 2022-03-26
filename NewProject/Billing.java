@@ -93,9 +93,9 @@ public class Billing {
         //readDiscounts();
         HashMap<String,Double> discountMap = new HashMap<>();
         discountMap.putAll(readDiscounts()); 
-        Double totalAm = 0.00;
-        Double dFee;
-        Double discount;
+        double totalAm = 0.00;
+        double dFee;
+        double discount;
 
         getProductPrice().forEach ((key, value) -> {
             int numprod = getProductAmount().get(key);
