@@ -7,6 +7,7 @@ public class Restaurants2 {
 	private ArrayList<ArrayList<String>> restaurantL;
 	private ArrayList<String> restNamesList;
 	private HashMap<String,String> restCategoriesMap;
+	
 
 	public Restaurants2() throws IOException{
 		this.restaurantL = new ArrayList<>();

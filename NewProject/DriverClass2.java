@@ -158,7 +158,7 @@ public class DriverClass2 {
         
         Restaurants2 r = new Restaurants2();
         Billing b = new Billing(selectedRestaurant);
-        b.selectMenus();
+        //b.selectMenus();
         java.util.List<ArrayList<String>> restList = List.copyOf(r.getRestaurantL());
         PrintStream out = System.out;
         String lines = "-".repeat(54);
@@ -217,6 +217,7 @@ public class DriverClass2 {
 
     public static void checkout(int amount, double price, String product) throws IOException{
         Billing b = new Billing(amount, price, product);
+        b.calculations();
         //b.totalBilling();
     }
 
@@ -226,4 +227,5 @@ public class DriverClass2 {
         mainMenu();
         
     }
+    
 }

@@ -1,18 +1,23 @@
+import java.io.BufferedReader;
 import java.io.FileNotFoundException;
+import java.io.FileReader;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Scanner;
 
 public class Billing {
-    private String selectedRestaurant;
+    
+    private static String selectedRestaurant;
     private static Scanner sc = new Scanner(System.in);
+    
     private int amount;
     private double price;
     private String product;
+    private HashMap <String, Double> productsPrice;
+    private HashMap <String, Integer> productAmount;
+    private ArrayList<ArrayList<String>> discounts;
 
     public Billing(String selectedRestaurant){
         this.selectedRestaurant = selectedRestaurant;
@@ -22,9 +27,58 @@ public class Billing {
         this.amount = amount;
         this.price = price;
         this.product = product;
+        productsPrice = new HashMap<>();
+        productAmount = new HashMap<>();
+        this.discounts = new ArrayList<>();
     }
 
-    public List<Double> readDiscounts() throws IOException{
+    public void readDiscounts() throws IOException{
+        //List<String>
+        //Map<String,Double> 
+        //List<ArrayList<String>>
+
+        List<String> txtArray = new ArrayList<>();
+        try (BufferedReader br = new BufferedReader(new FileReader("Discounts.txt"))) {
+            for (String line; (line =  br.readLine()) != null;){
+                txtArray.add(line);
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("The file could not be found");
+                e.printStackTrace();
+        } 
+    
+        /*System.out.println(txtArray);
+		for(int i=0; i < txtArray.size(); i++){
+			
+			String preDiscounts = txtArray.get(i);
+			String [] preDiscountsSplit = preDiscounts.split(",");
+			ArrayList<String> temp = new ArrayList<>(Arrays.asList(preDiscountsSplit));
+			discounts.add(temp);
+
+            try {
+        	// load the data from file into an array list.
+            /*
+            FileReader fr = new FileReader("Discounts.txt");
+            BufferedReader br = new BufferedReader(fr) {
+            String input = br.readLine();
+            textArray.add(input);
+            }
+            
+    
+            BufferedReader br = new BufferedReader(new FileReader("Discounts.txt"));{
+                for (String line; (line =  br.readLine()) != null;){
+                    txtArray.add(line);
+                }
+            } catch (FileNotFoundException e) {
+                System.out.println("The file could not be found");
+                e.printStackTrace();
+            }
+            finally {
+            br.close();  
+            }
+		
+		}
+    
         List<String> txtArrayL = new ArrayList<>();
         try {
         	// load the data from file into an array list.
@@ -34,19 +88,32 @@ public class Billing {
             System.out.println("The file could not be found");
             e.printStackTrace();
         }
-        List<Double> discounts = new ArrayList<>();
+        List<String> discounts = new ArrayList<>();
 		for(int i=0; i < txtArrayL.size(); i++){
 			
 			String preDiscounts = txtArrayL.get(i);
 			String [] preDiscountsSplit = preDiscounts.split(",");
             ArrayList<String> temp = new ArrayList<>(Arrays.asList(preDiscountsSplit));
+            discounts.addAll(temp);
         
             for (int j = 0; i < discounts.size(); j++ ){
-                Double cleanedNum = Double.parseDouble(temp.get(j).replaceAll("[^0-9.$]", ""));
+                String cleanedNum = temp.get(j).replaceAll("^0-9,$", "");
                 discounts.add(cleanedNum);
+                System.out.println(cleanedNum);
             }
         }
-        return discounts;
+        
+        HashMap<String, Double> discountsValue = new HashMap<>();
+        int i = 0;
+        while ( i < (discounts.size() - 1)){
+            String range = (discounts.get(i) + "-" + discounts.get(i + 1));
+            Double valueDisc = Double.parseDouble(discounts.get(i + 2));
+            discountsValue.put(range, valueDisc);
+            i = i + 
+        }*/
+
+        //return discountsValue;
+        //return discounts;
     }
 
     /*public void selectMenus() throws IOException {
@@ -101,15 +168,21 @@ public class Billing {
         calculations(product, price, amount);
     }*/
 
-    public void calculations(String product, double itemPrice, int amount){   
-        product = getProduct();
-        itemPrice = getPrice();
-        amount = getAmount();
+    public void calculations(){   
+        String productAdd = getProduct();
+        double itemPriceAdd = getPrice();
+        int amountAdd = getAmount();
 
-        
+        productsPrice.put(productAdd, itemPriceAdd);
+        productAmount.put(productAdd, amountAdd);
+
     }
 
     /*public void totalBilling() {
+        double totalAmount = 0.00;
+        double deliveryFee = totalAmount * 
+        double costPerProd = 0.00;
+
     }*/
 
     /**
@@ -166,5 +239,12 @@ public class Billing {
      */
     public void setProduct(String product) {
         this.product = product;
+    }
+    public static void main(String[] args) throws IOException{
+		Billing b = new Billing(selectedRestaurant);
+		System.out.println();
+    	//System.out.println(b.readDiscounts());
+		b.readDiscounts();
+		  
     }
 }
