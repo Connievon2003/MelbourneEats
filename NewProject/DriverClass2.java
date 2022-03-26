@@ -100,8 +100,6 @@ public class DriverClass2 {
         selection = (Integer.parseInt(sc.nextLine()) - 1);
         if (selection < i.get()){
             restMenus(restNamesPositions.get(selection));
-            //r.setRestNamePrice(restNamesPositions.get(selection));
-            
         }
         else if (selection == i.get()){
             mainMenu();
@@ -142,7 +140,6 @@ public class DriverClass2 {
         out.print("Please select: ");
         selection = (Integer.parseInt(sc.nextLine()) - 1);
         if (selection < i.get()){
-            //r.setRestNamePrice(restNamesPositions.get(selection));
             restMenus(restNamesPositions.get(selection));
         }
         else if (selection == i.get()){
@@ -158,7 +155,6 @@ public class DriverClass2 {
         
         Restaurants2 r = new Restaurants2();
         Billing b = new Billing(selectedRestaurant);
-        //b.selectMenus();
         java.util.List<ArrayList<String>> restList = List.copyOf(r.getRestaurantL());
         PrintStream out = System.out;
         String lines = "-".repeat(54);
@@ -215,10 +211,14 @@ public class DriverClass2 {
         b.setAmount(amount);
     }
 
-    public static void checkout(int amount, double price, String product) throws IOException{
+    /*public static void checkout(int amount, double price, String product) throws IOException{
         Billing b = new Billing(amount, price, product);
-        b.calculations();
-        //b.totalBilling();
+        b.totalBilling();
+    }*/
+
+    public static void checkout() throws IOException{
+        Billing b = new Billing();
+        b.totalBilling();
     }
 
     public static void main(String[] args) throws IOException{

@@ -60,7 +60,7 @@ public class Restaurants {
 		return this.restCategoriesMap;
 	}
 	
-    public static void main(String[] args) throws IOException{
+    /*public static void main(String[] args) throws IOException{
 		Restaurants r = new Restaurants();
 		//System.out.println();
     	//System.out.println(r.restaurantList());
@@ -71,6 +71,6 @@ public class Restaurants {
 		//System.out.println();
 		//System.out.println(r.getRestCategoriesMap());
 		  
-    }
+    }*/
 }
 

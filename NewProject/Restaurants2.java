@@ -76,13 +76,6 @@ public class Restaurants2 {
 	public List<String> getRestNames(){
 		return this.restNamesList;
 	}
-
-	/**
-	 * public static void main(String[] args) throws IOException{
-		Restaurants2 r = new Restaurants2();
-		System.out.println(r.productsMap(r.restaurantL));
-	}
-	 */
 	
 }
 
