@@ -42,7 +42,7 @@ public class Restaurants2 {
 		return restaurantL;
 		
 	}
-
+	
 	private HashMap<String, String> categoriesMap(ArrayList<ArrayList<String>> restaurantL2) {
 			int i;
 			int j; 
