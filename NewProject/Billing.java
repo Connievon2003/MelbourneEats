@@ -7,41 +7,28 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
 
 public class Billing {
     //private static Scanner sc = new Scanner(System.in);
-    private static String selectedRestaurant;
+    private String selectedRestaurant;
     private int amount;
     private double price;
     private String product;
     private HashMap <String, Double> productsPrice;
     private HashMap <String, Integer> productAmount;
-    private HashMap<String, Double> costPerProd;
-    private double totalAmount;
-    private double deliveryFee;
-    private double totalDiscount;
 
     public Billing(String selectedRestaurant){
         this.selectedRestaurant = selectedRestaurant;
     }
 
-    public Billing(int amount, double price, String product){
+    public Billing(int amount, double price, String product) throws IOException{
         calculations();
+        totalBilling();
         this.amount = amount;
         this.price = price;
         this.product = product;
         productsPrice = new HashMap<>();
         productAmount = new HashMap<>();
-    }
-
-    public Billing() throws IOException{
-        totalBilling();
-        costPerProd = new HashMap<>();
-        this.totalAmount = totalAmount;
-        this.deliveryFee = deliveryFee;
-        this.totalDiscount = totalDiscount;
-
     }
 
     private Map<String, Double> readDiscounts() throws IOException{
@@ -89,47 +76,55 @@ public class Billing {
 
     }
 
-    public void totalBilling() throws IOException {
-        //readDiscounts();
+    private void totalBilling() throws IOException {
+        ArrayList<Double> totalPerProd = new ArrayList<>();
+        ArrayList <String> eachOrder = new ArrayList<>();
         HashMap<String,Double> discountMap = new HashMap<>();
-        discountMap.putAll(readDiscounts()); 
-        double totalAm = 0.00;
+        discountMap.putAll(readDiscounts());
         double dFee;
+        double totalAm = 0.00;
         double discount;
+        Double totalPurchase = 0.00;
+        
+        eachOrder.add(getSelectedRestaurant());
 
-        getProductPrice().forEach ((key, value) -> {
-            int numprod = getProductAmount().get(key);
-            double totalProduct = value * numprod; 
-            costPerProd.put(key,totalProduct);
+        productsPrice.forEach ((key, value) -> {
+             int numProd = getProductAmount().get(key);
+            double totalProduct = value * numProd;
+            totalPerProd.add(totalProduct);
+            eachOrder.add(Integer.toString(numProd));
+            eachOrder.add(key);
+            eachOrder.add(Double.toString(totalProduct));
         });
-
-        for (Entry<String, Double> set : costPerProd.entrySet()) {
-            this.totalAmount = this.totalAmount + set.getValue();
+        
+        for (int i = 0; i < totalPerProd.size(); i++){
+            totalAm = totalAm + totalPerProd.get(i);
         }
+    
+        dFee = totalAm * discountMap.get("Delivery cost");
+        eachOrder.add(Double.toString(totalAm));
+        eachOrder.add(Double.toString(dFee));
+        
 
-        dFee = totalAmount * discountMap.get("Delivery cost");
+        //Code for adding the values of all the totalAmounts for each rest.
 
-        if (totalAm < 10.00){
-            discount = totalAm * discountMap.get("from value 0-10");
+        if (totalPurchase < 10.00){
+            discount = totalPurchase * discountMap.get("from value 0-10");
         } 
-        else if (10.00 <= totalAm && totalAm < 20.00){
-            discount = totalAm * discountMap.get("from value 10-20");
+        else if (10.00 <= totalPurchase && totalPurchase < 20.00){
+            discount = totalPurchase * discountMap.get("from value 10-20");
         }
-        else if (20.00 <= totalAm && totalAm < 30.00){
-            discount = totalAm * discountMap.get("from value 20-30");
+        else if (20.00 <= totalPurchase && totalPurchase < 30.00){
+            discount = totalPurchase * discountMap.get("from value 20-30");
         }
         else{
-            discount = totalAm * discountMap.get("from value 30-");
+            discount = totalPurchase * discountMap.get("from value 30-");
         }
         
-        setTotalAmount(totalAm);
-        setDeliveryFee(dFee);
-        setTotalDiscount(discount);
+        eachOrder.add(discount);
         
     }
-    public Map<String, Double> getCostPerProd() {
-        return costPerProd;
-    }
+
     public Map<String, Double> getProductPrice() {
         return productsPrice;
     }
@@ -166,37 +161,15 @@ public class Billing {
     	//System.out.println(b.readDiscounts());
 		b.readDiscounts();
 		  
-    }*/
-
+    }
     public HashMap <String, Double> getProductsPrice() {
         return productsPrice;
-    }
+    }*/
     public void setProductsPrice(HashMap <String, Double> productsPrice) {
         this.productsPrice = productsPrice;
     }
     public void setProductAmount(HashMap <String, Integer> productAmount) {
         this.productAmount = productAmount;
-    }
-    public void setCostPerProd(HashMap<String, Double> costPerProd) {
-        this.costPerProd = costPerProd;
-    }
-    public double getTotalAmount() {
-        return totalAmount;
-    }
-    public void setTotalAmount(double totalAmount) {
-        this.totalAmount = totalAmount;
-    }
-    public double getDeliveryFee() {
-        return deliveryFee;
-    }
-    public void setDeliveryFee(double deliveryFee) {
-        this.deliveryFee = deliveryFee;
-    }
-    public double getTotalDiscount() {
-        return totalDiscount;
-    }
-    public void setTotalDiscount(double totalDiscount) {
-        this.totalDiscount = totalDiscount;
     }
 
 }

@@ -5,6 +5,9 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 public class DriverClass2 {
     private static Scanner sc = new Scanner(System.in);
+    private int amount;
+    private double price;
+    private String product;
     
     public static void mainMenu() throws IOException{
         PrintStream out = System.out;
@@ -216,9 +219,9 @@ public class DriverClass2 {
         b.totalBilling();
     }*/
 
-    public static void checkout() throws IOException{
-        Billing b = new Billing();
-        b.totalBilling();
+    public static void checkout(int amount, double price, String product) throws IOException{
+        Billing b = new Billing(amount, price, product);
+        //b.totalBilling(amount, price, product);
         double orderPrice;
         double deliveryFee;
         double discount;
