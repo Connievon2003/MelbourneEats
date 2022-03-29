@@ -116,8 +116,11 @@ public class DriverClass2 {
         int listSize = restNamesPositions.size();
         System.out.print("Please select: ");
         selection = (Integer.parseInt(sc.nextLine()) - 1);
+        //System.out.println("selection="+selection);
+        //System.out.println("listSize="+listSize);
         if (selection < listSize){
             restMenus(restNamesPositions.get(selection));
+            
         }
         else if (selection == listSize){
             mainMenu();
@@ -174,6 +177,7 @@ public class DriverClass2 {
         
         Restaurants2 r = new Restaurants2();
         Billing b = new Billing(selectedRestaurant);
+        
         java.util.List<ArrayList<String>> restList = List.copyOf(r.getRestaurantL());
         PrintStream out = System.out;
         String lines = "-".repeat(54);
@@ -211,7 +215,7 @@ public class DriverClass2 {
         while (newIterator.hasNext()) {
             Entry<String, Double> iterMap = (Map.Entry <String, Double>)newIterator.next();
 
-                out.printf("   %-1d) %-33s$%4.2f%n", i, iterMap.getKey(), iterMap.getValue());
+                out.printf("   %-1d)%-33s$%4.2f%n", i, iterMap.getKey(), iterMap.getValue());
                 productList.add(iterMap.getKey());
                 i++;
             }
@@ -241,14 +245,14 @@ public class DriverClass2 {
     // Receives the processed information from the orders from each restaurant. It stores it
     // in the List of ArrayLists in this class.
     public static void passingAList(String selectedRestaurant) throws IOException{
-        // Create local ArrayList to pass the info from the Billing ArrayList.
-        // Pass this local variable into checkout.
         Billing b = new Billing(selectedRestaurant);
         bill.add(b.getEachOrder());
     }
 
     // Processes the orders and prints the final bill and billing details.
-    public static void checkout(){
+    public static void checkout() throws IOException{
+        String selectedRestaurant = "test";
+        passingAList(selectedRestaurant);
         
         PrintStream out = System.out;
         double orderPrice = 0.00; 
@@ -303,7 +307,6 @@ public class DriverClass2 {
         System.out.println();
         System.out.println("Welcome to Melbourne Eats");
         mainMenu();
-        
     }
 
 }
