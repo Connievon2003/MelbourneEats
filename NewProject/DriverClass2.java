@@ -14,6 +14,7 @@ public class DriverClass2 {
     private static Scanner sc = new Scanner(System.in);
     private static List<List<String>> bill = new ArrayList<>();
     
+    // Opens the program with a selection for the user to start using the interface.
     public static void mainMenu() throws IOException{
         PrintStream out = System.out;
         int selection;
@@ -52,6 +53,7 @@ public class DriverClass2 {
         sc.close();
     }
 
+    // Requests information from the user selecting a type of food service to purchase from.
     public static void searchCat() throws IOException{
         
         PrintStream out = System.out;
@@ -87,6 +89,8 @@ public class DriverClass2 {
         selectRestCat(option);   
     }
 
+    // Receives selection from searchCat(), and finds the restaurants that fall into the 
+    // category. Prints a list of the selected restaurants and receives order details.
     public static void selectRestCat(String option) throws IOException{
         Restaurants2 r = new Restaurants2();
         Map<String,String> catMap = new HashMap<>();
@@ -100,22 +104,13 @@ public class DriverClass2 {
         while (newIterator.hasNext()) {
             Entry<String, String> iterMap = (Map.Entry <String, String>)newIterator.next();
                 Pattern pattern = Pattern.compile(option,Pattern.CASE_INSENSITIVE);
-                if (pattern.matcher(iterMap.getValue()).find()){//option.equals(iterMap.getValue())){
+                if (pattern.matcher(iterMap.getValue()).find()){
                     System.out.println("   " + i + ") " + iterMap.getKey());
                     restNamesPositions.add(iterMap.getKey());
                     i++;
                 }
             
             }
-        /*AtomicInteger i = new AtomicInteger(1);
-        List<String> restNamesPositions = new ArrayList<>();
-        catMap.forEach ((key, value) -> {
-            if (Objects.equals(value, option)){
-                System.out.println("   " + i.getAndIncrement() + ") " + key);
-                restNamesPositions.add(key);
-            }
-        });
-        */
         System.out.println("   " + i + ") Go To main menu");
 
         int listSize = restNamesPositions.size();
@@ -129,6 +124,8 @@ public class DriverClass2 {
         }
     }
 
+    // User selects a restaurant by name with some input that might be found in the restaurant
+    // name.
     public static void searchByRest() throws IOException{
         Restaurants2 r = new Restaurants2();
         
@@ -149,19 +146,9 @@ public class DriverClass2 {
 
         ArrayList<String> restNamesPositions = new ArrayList<>();
 
-        /*int i = 0; int j = 1;
-        while (i < restNames.size()){
-            Pattern pattern = Pattern.compile(option,Pattern.CASE_INSENSITIVE);
-            if(pattern.matcher(restNames.get(i)).find()){
-                out.println("   " + j + ") " + restNames.get(i));
-                restNamesPositions.add(restNames.get(i));
-                j++;
-            }
-        }*/
         AtomicInteger i = new AtomicInteger(1);
         Pattern pattern = Pattern.compile(option,Pattern.CASE_INSENSITIVE);
         for(String names : restNames){
-            //if (names.contains(option)){
             if(pattern.matcher(names).find()){
                 out.println("   " + i.getAndIncrement() + ") " + names);
                 restNamesPositions.add(names);
@@ -181,6 +168,8 @@ public class DriverClass2 {
         }
     }
     
+    // Receives selection from searchByRest(), and finds the restaurant that contains that
+    // word. Prints a list of the selected restaurants and receives order details.
     public static void restMenus(String selectedRestaurant) throws IOException {
         
         Restaurants2 r = new Restaurants2();
@@ -249,6 +238,8 @@ public class DriverClass2 {
         passingAList(selectedRestaurant);
     }
 
+    // Receives the processed information from the orders from each restaurant. It stores it
+    // in the List of ArrayLists in this class.
     public static void passingAList(String selectedRestaurant) throws IOException{
         // Create local ArrayList to pass the info from the Billing ArrayList.
         // Pass this local variable into checkout.
@@ -256,6 +247,7 @@ public class DriverClass2 {
         bill.add(b.getEachOrder());
     }
 
+    // Processes the orders and prints the final bill and billing details.
     public static void checkout(){
         
         PrintStream out = System.out;

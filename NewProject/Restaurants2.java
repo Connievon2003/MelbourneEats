@@ -18,6 +18,9 @@ public class Restaurants2 {
 		restNames(this.restaurantL);
 	}
 	
+	// Processes the input from a document containing the details of each restaurants an 
+	// it's menus. It stores each restaurant details in an ArrayList ant then stores it into
+	// a double ArrayList.
     private ArrayList<ArrayList<String>> restaurantList() throws IOException {
 		
 		List<String> txtArray = new ArrayList<>();
@@ -43,6 +46,8 @@ public class Restaurants2 {
 		
 	}
 	
+	// Stores the classification from each restaurant into a hashmap to be accessed later by 
+	// Driver Class to search by restaurant category.
 	private HashMap<String, String> categoriesMap(ArrayList<ArrayList<String>> restaurantL2) {
 			int i;
 			int j; 
@@ -56,6 +61,7 @@ public class Restaurants2 {
 			return restCategoriesMap;
 	}
 
+	// Stores the names of each restaurant to be used to search by restaurant name.
 	private ArrayList<String> restNames(ArrayList<ArrayList<String>> restaurantL2){
 		int i; 
 		for (i = 0; i < restaurantL2.size(); i++){
@@ -68,11 +74,9 @@ public class Restaurants2 {
 	public List<ArrayList<String>> getRestaurantL(){
 		return this.restaurantL;
 	}
-
 	public Map<String, String> getRestCategoriesMap(){
 		return this.restCategoriesMap;
 	}
-
 	public List<String> getRestNames(){
 		return this.restNamesList;
 	}

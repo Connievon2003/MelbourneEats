@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.Map;
 
 public class Billing {
-    //private static Scanner sc = new Scanner(System.in);
     private String selectedRestaurant;
     private int amount;
     private double price;
@@ -32,7 +31,8 @@ public class Billing {
         productsPrice = new HashMap<>();
         productAmount = new HashMap<>();
     }
-
+    
+    // Processes the information from the discount document and puts it into a hashmap.
     private Map<String, Double> readDiscounts() throws IOException{
 
         List<String> txtArray = new ArrayList<>();
@@ -68,6 +68,7 @@ public class Billing {
         return discountsValue;
     }
 
+    // Receives the product selection from the Driver Class, and stores it in two hashmaps.
     private void calculations(){   
         String productAdd = getProduct();
         double itemPriceAdd = getPrice();
@@ -77,6 +78,8 @@ public class Billing {
         productAmount.put(productAdd, amountAdd);
     }
 
+    // Processes the user input stored in the hashmaps, and creates an ArrayList with the
+    // information of the bill for a selected restaurant.
     private void createBilling() throws IOException {
         ArrayList<Double> totalPerProdL = new ArrayList<>();
         HashMap<String,Double> discountMap = new HashMap<>();
