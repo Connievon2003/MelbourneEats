@@ -12,7 +12,8 @@ import java.util.regex.Pattern;
 
 public class DriverClass2 {
     private static Scanner sc = new Scanner(System.in);
-    private static List<List<String>> bill = new ArrayList<>();
+    private static List<List<Billing>> finalBill = new ArrayList<>();
+    private static List<String> totalPerProdL = new ArrayList<>();
     
     // Opens the program with a selection for the user to start using the interface.
     public static void mainMenu() throws IOException{
@@ -102,7 +103,7 @@ public class DriverClass2 {
 
         int i = 1;
         while (newIterator.hasNext()) {
-            Entry<String, String> iterMap = (Map.Entry <String, String>)newIterator.next();
+            Entry<String, String> iterMap = newIterator.next();
                 Pattern pattern = Pattern.compile(option,Pattern.CASE_INSENSITIVE);
                 if (pattern.matcher(iterMap.getValue()).find()){
                     System.out.println("   " + i + ") " + iterMap.getKey());
@@ -116,8 +117,7 @@ public class DriverClass2 {
         int listSize = restNamesPositions.size();
         System.out.print("Please select: ");
         selection = (Integer.parseInt(sc.nextLine()) - 1);
-        //System.out.println("selection="+selection);
-        //System.out.println("listSize="+listSize);
+
         if (selection < listSize){
             restMenus(restNamesPositions.get(selection));
             
@@ -176,12 +176,11 @@ public class DriverClass2 {
     public static void restMenus(String selectedRestaurant) throws IOException {
         
         Restaurants2 r = new Restaurants2();
-        //Billing b = new Billing(selectedRestaurant);
+        Billing b = new Billing(selectedRestaurant);
         
         java.util.List<ArrayList<String>> restList = List.copyOf(r.getRestaurantL());
         HashMap <String, Double> productsPrice = new HashMap<>();
         HashMap <String, Integer> productAmount = new HashMap<>();
-        ArrayList<Double> totalPerProdL = new ArrayList<>();
         PrintStream out = System.out;
         String lines = "-".repeat(54);
         int selection;
@@ -189,7 +188,6 @@ public class DriverClass2 {
         int listSize;
         Double itemPrice;
         String product;
-        Double totalProducts = 0.00;
 
         ArrayList<String> restaurant = new ArrayList<>();
         HashMap<String,Double> menuPricesMap = new HashMap<>();
@@ -217,7 +215,7 @@ public class DriverClass2 {
 
         int i = 1;
         while (newIterator.hasNext()) {
-            Entry<String, Double> iterMap = (Map.Entry <String, Double>)newIterator.next();
+            Entry<String, Double> iterMap = newIterator.next();
 
                 out.printf("   %-1d)%-33s$%4.2f%n", i, iterMap.getKey(), iterMap.getValue());
                 productList.add(iterMap.getKey());
@@ -240,50 +238,45 @@ public class DriverClass2 {
         productsPrice.put(product, itemPrice);
         productAmount.put(product, amount);
         
-        //b.setPrice(itemPrice);    
-        //b.setProduct(product);
-        //b.setAmount(amount);
+        b.setPrice(itemPrice);    
+        b.setProduct(product);
+        b.setAmount(amount);
 
         } while (selection != listSize);
 
-        productsPrice.forEach ((key, value) -> {
-            int numProd = productAmount.get(key);
-            Double totalPerProduct = value * numProd;
-            totalPerProdL.add(totalPerProduct);
-            //eachOrder.add(Integer.toString(numProd));
-            //eachOrder.add(key);
-            //eachOrder.add(Double.toString(totalPerProduct));
-        });
-        for (int i = 0; i < totalPerProdL.size(); i++){
-            totalProducts = totalPerProdL.get(i);
-        }
-
-        passingAList(selectedRestaurant, totalProducts, productsPrice,productAmount,totalPerProdL);
+        passingAList(selectedRestaurant);
     }
 
     // Receives the processed information from the orders from each restaurant. It stores it
     // in the List of ArrayLists in this class.
-    public static void passingAList(String selectedRestaurant, Double totalProducts2, HashMap<String, Double> productsPrice, HashMap<String, Integer> productAmount, ArrayList<Double> totalPerProdL) throws IOException{
+    public static void passingAList(String selectedRestaurant) throws IOException{
         Billing b = new Billing(selectedRestaurant);
-        //bill.add(b.getEachOrder());
         List <Billing> eachBill = new ArrayList<>();
+        totalPerProdL = List.copyOf(b.getTotalPerProdList());
         double deliveryFee = b.getDeliveryFee();
-        double totalProducts;
-        double discount;
-        double discountDelivFee;
-        double totalPurchaseRest;
-        eachBill.add(new Billing(selectedRestaurant));
-        eachBill.add(new Billing(totalPerProdL, deliveryFee, totalProducts, discount, discountDelivFee, totalPurchaseRest));
-        
-        
+        double totalProducts = b.getTotalProducts();
+        double discount = b.getDiscount();
+        double discountDelivFee = b.getDiscountDelivFee();
+        eachBill.add(new Billing(selectedRestaurant, deliveryFee, totalProducts, discount, discountDelivFee));
+        finalBill.add(eachBill);
+
+        System.out.println(deliveryFee);
+    }
+
+    // Transforms object of origin Billing to double in order to process account.
+    public static double objectToDouble(Object obj) {
+        String str = obj.toString();
+        return Double.valueOf(str);
     }
 
     // Processes the orders and prints the final bill and billing details.
     public static void checkout() throws IOException{
-        String selectedRestaurant = "test";
-        passingAList(selectedRestaurant);
-        
         PrintStream out = System.out;
+        while (finalBill == null){
+            out.println("You must order something first");
+            mainMenu();
+        }
+        
         double orderPrice = 0.00; 
         double deliveryFee = 0.00; 
         double savings = 0.00;
@@ -298,24 +291,21 @@ public class DriverClass2 {
         out.println("You have ordered the following items");
         out.println(lines);
 
-        for (int i = 0; i < bill.size(); i++){
-            out.println(bill.get(i).get(0));
+        for (int i = 0; i < finalBill.size(); i++){
+            out.println(finalBill.get(i).get(0));
+            
             int j = 1;
-            int currentArraySize = bill.get(i).size();
-            while ( j < (currentArraySize - 4)){
-                out.printf(" %s %-25s$%5sn", bill.get(i).get(j), bill.get(i).get(j + 1), bill.get(i).get(j + 2));
+            while ( j < (totalPerProdL.size())){
+                out.printf(" %s %-25s$%5sn", totalPerProdL.get(j), totalPerProdL.get(j + 1), totalPerProdL.get(j + 2));
                 j = j + 3;
             }
-            int locationDFee = currentArraySize - 4;
-            int locationTPurchase = currentArraySize - 3;
-            int locationDiscounts = currentArraySize - 2;
-            int locationDiscDFee = currentArraySize - 1;
-            out.println(bill.get(i).get(locationDFee));
 
-            totalOrder += Double.parseDouble(bill.get(i).get(locationTPurchase));
-            totalDelFee += Double.parseDouble(bill.get(i).get(locationDFee));
-            totalDiscounts += Double.parseDouble(bill.get(i).get(locationDiscounts));
-            totalDiscDFee +=  Double.parseDouble(bill.get(i).get(locationDiscDFee));    
+            out.println(finalBill.get(i).get(1));
+
+            totalOrder += objectToDouble(finalBill.get(i).get(2));
+            totalDelFee += objectToDouble(finalBill.get(i).get(1));
+            totalDiscounts += objectToDouble(finalBill.get(i).get(3));
+            totalDiscDFee +=  objectToDouble(finalBill.get(i).get(4));    
         }
 
         orderPrice = totalOrder - totalDiscounts; 
