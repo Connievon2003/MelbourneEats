@@ -176,9 +176,12 @@ public class DriverClass2 {
     public static void restMenus(String selectedRestaurant) throws IOException {
         
         Restaurants2 r = new Restaurants2();
-        Billing b = new Billing(selectedRestaurant);
+        //Billing b = new Billing(selectedRestaurant);
         
         java.util.List<ArrayList<String>> restList = List.copyOf(r.getRestaurantL());
+        HashMap <String, Double> productsPrice = new HashMap<>();
+        HashMap <String, Integer> productAmount = new HashMap<>();
+        ArrayList<Double> totalPerProdL = new ArrayList<>();
         PrintStream out = System.out;
         String lines = "-".repeat(54);
         int selection;
@@ -186,6 +189,7 @@ public class DriverClass2 {
         int listSize;
         Double itemPrice;
         String product;
+        Double totalProducts = 0.00;
 
         ArrayList<String> restaurant = new ArrayList<>();
         HashMap<String,Double> menuPricesMap = new HashMap<>();
@@ -232,21 +236,46 @@ public class DriverClass2 {
 
         itemPrice = menuPricesMap.get(productList.get(selection));
         product = productList.get(selection);
+
+        productsPrice.put(product, itemPrice);
+        productAmount.put(product, amount);
         
-        b.setPrice(itemPrice);    
-        b.setProduct(product);
-        b.setAmount(amount);
+        //b.setPrice(itemPrice);    
+        //b.setProduct(product);
+        //b.setAmount(amount);
 
         } while (selection != listSize);
 
-        passingAList(selectedRestaurant);
+        productsPrice.forEach ((key, value) -> {
+            int numProd = productAmount.get(key);
+            Double totalPerProduct = value * numProd;
+            totalPerProdL.add(totalPerProduct);
+            //eachOrder.add(Integer.toString(numProd));
+            //eachOrder.add(key);
+            //eachOrder.add(Double.toString(totalPerProduct));
+        });
+        for (int i = 0; i < totalPerProdL.size(); i++){
+            totalProducts = totalPerProdL.get(i);
+        }
+
+        passingAList(selectedRestaurant, totalProducts, productsPrice,productAmount,totalPerProdL);
     }
 
     // Receives the processed information from the orders from each restaurant. It stores it
     // in the List of ArrayLists in this class.
-    public static void passingAList(String selectedRestaurant) throws IOException{
+    public static void passingAList(String selectedRestaurant, Double totalProducts2, HashMap<String, Double> productsPrice, HashMap<String, Integer> productAmount, ArrayList<Double> totalPerProdL) throws IOException{
         Billing b = new Billing(selectedRestaurant);
-        bill.add(b.getEachOrder());
+        //bill.add(b.getEachOrder());
+        List <Billing> eachBill = new ArrayList<>();
+        double deliveryFee = b.getDeliveryFee();
+        double totalProducts;
+        double discount;
+        double discountDelivFee;
+        double totalPurchaseRest;
+        eachBill.add(new Billing(selectedRestaurant));
+        eachBill.add(new Billing(totalPerProdL, deliveryFee, totalProducts, discount, discountDelivFee, totalPurchaseRest));
+        
+        
     }
 
     // Processes the orders and prints the final bill and billing details.
