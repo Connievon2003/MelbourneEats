@@ -179,8 +179,7 @@ public class DriverClass2 {
         Billing b = new Billing(selectedRestaurant);
         
         java.util.List<ArrayList<String>> restList = List.copyOf(r.getRestaurantL());
-        HashMap <String, Double> productsPrice = new HashMap<>();
-        HashMap <String, Integer> productAmount = new HashMap<>();
+        
         PrintStream out = System.out;
         String lines = "-".repeat(54);
         int selection;
@@ -217,7 +216,7 @@ public class DriverClass2 {
         while (newIterator.hasNext()) {
             Entry<String, Double> iterMap = newIterator.next();
 
-                out.printf("   %-1d)%-33s$%4.2f%n", i, iterMap.getKey(), iterMap.getValue());
+                out.printf("   %-1d) %-33s$%4.2f%n", i, iterMap.getKey(), iterMap.getValue());
                 productList.add(iterMap.getKey());
                 i++;
             }
@@ -234,9 +233,6 @@ public class DriverClass2 {
 
         itemPrice = menuPricesMap.get(productList.get(selection));
         product = productList.get(selection);
-
-        productsPrice.put(product, itemPrice);
-        productAmount.put(product, amount);
         
         b.setPrice(itemPrice);    
         b.setProduct(product);
@@ -260,7 +256,6 @@ public class DriverClass2 {
         eachBill.add(new Billing(selectedRestaurant, deliveryFee, totalProducts, discount, discountDelivFee));
         finalBill.add(eachBill);
 
-        System.out.println(deliveryFee);
     }
 
     // Transforms object of origin Billing to double in order to process account.
