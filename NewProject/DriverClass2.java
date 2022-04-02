@@ -225,6 +225,7 @@ public class DriverClass2 {
         out.print("Please select: ");
         selection = (Integer.parseInt(sc.nextLine()) - 1);
         if (selection == listSize){
+            passingAList(selectedRestaurant);
             mainMenu();
         }
 
@@ -240,7 +241,6 @@ public class DriverClass2 {
 
         } while (selection != listSize);
 
-        passingAList(selectedRestaurant);
     }
 
     // Receives the processed information from the orders from each restaurant. It stores it
@@ -268,7 +268,7 @@ public class DriverClass2 {
     public static void checkout() throws IOException{
         PrintStream out = System.out;
         while (finalBill == null){
-            out.println("You must order something first");
+            out.println("Your order is empty");
             mainMenu();
         }
         

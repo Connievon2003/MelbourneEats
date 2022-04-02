@@ -38,6 +38,7 @@ public class Billing {
 
     public Billing(String selectedRestaurant, double deliveryFee, 
     double totalProducts, double discount, double discountDelivFee) throws IOException{ 
+        //calculations();
         createBilling();
         this.selectedRestaurant = selectedRestaurant;
         this.deliveryFee = deliveryFee;
@@ -81,13 +82,9 @@ public class Billing {
     }
 
     // Receives the product selection from the Driver Class, and stores it in two hashmaps.
-    private void calculations(){   
-        String productAdd = getProduct();
-        double itemPriceAdd = getPrice();
-        int amountAdd = getAmount();
-
-        productsPrice.put(productAdd, itemPriceAdd);
-        productAmount.put(productAdd, amountAdd);
+    private void calculations(){ 
+        productsPrice.put(this.product, this.price);
+        productAmount.put(this.product, this.amount);
     }
 
     // Processes the user input stored in the hashmaps, and creates an ArrayList with the
@@ -98,15 +95,30 @@ public class Billing {
         this.totalProducts = 0.00;
         double totalPurchaseRest = 0.00;
 
+        /*HashMap <String, Double> productsPrice = new HashMap<>();
+        HashMap <String, Integer> productAmount = new HashMap<>();
+        productsPrice.put(this.product, this.price);
+        productAmount.put(this.product, this.amount);*/
+
         productsPrice.forEach ((key, value) -> {
-            int numProd = productAmount.get(key);
-            double costPerProduct = value * numProd;
-            String amountProd = Double.toString(numProd);
-            String totalPerProd = Double.toString(costPerProduct);
-            this.totalPerProdList.add(amountProd);
-            this.totalPerProdList.add(key);
-            this.totalPerProdList.add(totalPerProd);
-            this.totalProducts += costPerProduct;
+            int numProd;
+            double costPerProduct;
+            if (productAmount.containsKey(key)){
+                numProd = productAmount.get(key);
+                costPerProduct = value * numProd;
+                this.totalPerProdList.add(Double.toString(numProd));
+                this.totalPerProdList.add(key);
+                this.totalPerProdList.add(Double.toString(costPerProduct));
+                this.totalProducts += costPerProduct;
+            } else {
+                numProd = 0;
+                costPerProduct = 0;
+                this.totalPerProdList.add(Double.toString(numProd));
+                this.totalPerProdList.add(key);
+                this.totalPerProdList.add(Double.toString(costPerProduct));
+                this.totalProducts += costPerProduct;
+            }
+            
         });
 
         this.deliveryFee = totalProducts * discountMap.get("Delivery cost");
