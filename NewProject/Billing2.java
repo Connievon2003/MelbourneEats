@@ -23,6 +23,12 @@ public class Billing2 {
     public Billing2(String selectedRestaurant, double deliveryFee, 
     double totalProducts, double discount, double discountDelivFee) throws IOException{ 
         createBilling();
+        try {
+        	createBilling();
+        } catch (FileNotFoundException e) {
+            System.out.println("The file could not be found");
+            e.printStackTrace();
+        }
         this.selectedRestaurant = selectedRestaurant;
         this.deliveryFee = deliveryFee;
         this.totalProducts = totalProducts;
@@ -68,8 +74,7 @@ public class Billing2 {
         HashMap<String,Double> discountMap = new HashMap<>();
         discountMap.putAll(readDiscounts());
         Orders o = new Orders(selectedRestaurant);
-        ArrayList<String> totalPerProdList;
-        totalPerProdList = (ArrayList<String>) List.copyOf(o.getTotalPerProdList());
+        List<String> totalPerProdList = List.copyOf(o.getTotalPerProdList());
         this.totalProducts = 0.00;
         double totalPurchaseRest = 0.00;
 

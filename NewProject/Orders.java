@@ -15,24 +15,25 @@ public class Orders {
         this.totalPerProdList = new ArrayList<>();
     }
 
-    public Orders(int amount, double price, String product){
-        calculations();
+    public Orders(int amount, double price, String product, boolean exit){
         this.amount = amount;
         this.price = price;
         this.product = product;
-        this.totalPerProdList = new ArrayList<>();
+        this.exit = exit;
+        calculations(amount, price, product, exit);   
     }
 
     // Receives the product selection from the Driver Class, and stores it in two hashmaps.
     // Then it creates an ArrayList with the order and the total value for each product.
-    private void calculations(){ 
+    private void calculations(int amount, double price, String product, boolean exit){ 
         HashMap <String, Double> productsPrice = new HashMap<>();
         HashMap <String, Integer> productAmount = new HashMap<>();
         
-        while (!isExit()){
-            productsPrice.put(getProduct(), getPrice());
-            productAmount.put(getProduct(), getAmount());
+        while (!exit){
+            productsPrice.put(product, price);
+            productAmount.put(product, amount);
         }
+       this.totalPerProdList.add(this.selectedRestaurant);
        
         productsPrice.forEach ((key, value) -> {
             int numProd;
@@ -49,7 +50,7 @@ public class Orders {
                 numProd = 0;
                 costPerProduct = 0;
                 this.totalPerProdList.add(Double.toString(numProd));
-                this.totalPerProdList.add(key);
+                this.totalPerProdList.add("faulty");
                 this.totalPerProdList.add(Double.toString(costPerProduct));
             }
             
@@ -77,6 +78,13 @@ public class Orders {
     public List<String> getTotalPerProdList() {
         return totalPerProdList;
     }
+    public boolean isExit() {
+        return exit;
+    }
+    public void setExit(boolean exit) {
+        this.exit = exit;
+    }
+
 
     /**
      * @return String return the selectedRestaurant
@@ -91,27 +99,4 @@ public class Orders {
     public void setSelectedRestaurant(String selectedRestaurant) {
         this.selectedRestaurant = selectedRestaurant;
     }
-
-    /**
-     * @param totalPerProdList the totalPerProdList to set
-     */
-    public void setTotalPerProdList(List<String> totalPerProdList) {
-        this.totalPerProdList = (ArrayList<String>) totalPerProdList;
-    }
-
-
-    /**
-     * @return boolean return the exit
-     */
-    public boolean isExit() {
-        return exit;
-    }
-
-    /**
-     * @param exit the exit to set
-     */
-    public void setExit(boolean exit) {
-        this.exit = exit;
-    }
-
 }

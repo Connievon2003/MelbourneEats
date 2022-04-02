@@ -13,12 +13,13 @@ import java.util.regex.Pattern;
 public class DriverClass2 {
     private static Scanner sc = new Scanner(System.in);
     private static List<List<Billing2>> finalBill = new ArrayList<>();
-    private static List<String> totalPerProdL = new ArrayList<>();
+    private static List<List<String>> totalPerProdL = new ArrayList<>();
     
     // Opens the program with a selection for the user to start using the interface.
     public static void mainMenu() throws IOException{
         PrintStream out = System.out;
-        int selection;
+        String input;
+        int selection = 0;
         do {
             // display menu options, loops until information is saved.
             String lines = "-".repeat(54);
@@ -31,7 +32,17 @@ public class DriverClass2 {
             out.println("   3) Checkout");
             out.println("   4) Exit");
             out.print("Please select: ");
-            selection = Integer.parseInt(sc.nextLine());
+            input = sc.nextLine();
+            try {
+                selection = Integer.valueOf(input);
+            } catch (NumberFormatException e) {
+                while (selection < 1 && selection > 4){
+                    System.out.println("Error, please enter a number between 1 and 4");
+                    System.out.println();
+                }
+                System.out.println("Error, please enter a number between 1 and 4");
+                System.out.println();
+            }
 
             switch (selection) {
                 case 1:
@@ -58,7 +69,8 @@ public class DriverClass2 {
     public static void searchCat() throws IOException{
         
         PrintStream out = System.out;
-        int selection;
+        String input;
+        int selection = 0;
         
         String option = "";
         String lines = "-".repeat(54);
@@ -70,7 +82,18 @@ public class DriverClass2 {
         out.println("   3) Fast food");
         out.println("   4) Go to main menu");
         out.print("Please select: ");
-        selection = Integer.parseInt(sc.nextLine());
+        
+        input = sc.nextLine();
+            try {
+                selection = Integer.valueOf(input);
+            } catch (NumberFormatException e) {
+                while (selection < 1 && selection > 4){
+                    System.out.println("Error, please enter a number between 1 and 4");
+                    System.out.println();
+                }
+                System.out.println("Error, please enter a number between 1 and 4");
+                System.out.println();
+            }
 
         if (selection == 1) {
             option = "Restaurant";
@@ -96,7 +119,8 @@ public class DriverClass2 {
         Restaurants r = new Restaurants();
         Map<String,String> catMap = new HashMap<>();
         catMap.putAll(r.getRestCategoriesMap());
-        int selection;
+        String input;
+        int selection = 0;
         
         List<String> restNamesPositions = new ArrayList<>();
         Iterator<Entry<String, String>> newIterator = catMap.entrySet().iterator();
@@ -117,7 +141,18 @@ public class DriverClass2 {
 
         int listSize = restNamesPositions.size();
         System.out.print("Please select: ");
-        selection = (Integer.parseInt(sc.nextLine()) - 1);
+        input = sc.nextLine();
+            try {
+                selection = Integer.valueOf(input);
+            } catch (NumberFormatException e) {
+                while (selection < 1 && selection > i){
+                    System.out.println("Error, please enter a number between 1 and " + i);
+                    System.out.println();
+                }
+                System.out.println("Error, please enter a number between 1 and " + i);
+                System.out.println();
+            }
+        selection = selection - 1;
 
         if (selection < listSize){
             restMenus(restNamesPositions.get(selection));
@@ -136,7 +171,8 @@ public class DriverClass2 {
         java.util.List<String> restNames = List.copyOf(r.getRestNames());
 
         String option;
-        int selection;
+        String input;
+        int selection = 0;
         int listSize; 
         PrintStream out = System.out;
         String lines = "-".repeat(54);
@@ -163,7 +199,18 @@ public class DriverClass2 {
         
         out.print("Please select: ");
         listSize = restNamesPositions.size();
-        selection = (Integer.parseInt(sc.nextLine()) - 1);
+        input = sc.nextLine();
+            try {
+                selection = Integer.valueOf(input);
+            } catch (NumberFormatException e) {
+                while (selection < 1 && selection > i.get()){
+                    System.out.println("Error, please enter a number between 1 and " + i.get());
+                    System.out.println();
+                }
+                System.out.println("Error, please enter a number between 1 and " + i.get());
+                System.out.println();
+            }
+        selection = selection - 1;
         
         if (selection < listSize){
             restMenus(restNamesPositions.get(selection));
@@ -178,18 +225,19 @@ public class DriverClass2 {
     public static void restMenus(String selectedRestaurant) throws IOException {
         
         Restaurants r = new Restaurants();
-        Orders o = new Orders(selectedRestaurant);
+        //Orders o = new Orders();
         
         java.util.List<ArrayList<String>> restList = List.copyOf(r.getRestaurantL());
         
         PrintStream out = System.out;
         String lines = "-".repeat(54);
-        int selection;
-        int amount;
+        String input;
+        int selection = 0;
+        int amount = 0;
         int listSize;
-        Double itemPrice;
-        String product;
-        boolean exit = true;
+        Double itemPrice = 0.00;
+        String product = "";
+        boolean exit = false;
 
         // Searches through an ArrayList of resturant names, and selects the menu from
         // the one that corresponds with the search.
@@ -202,7 +250,7 @@ public class DriverClass2 {
         }
         List<String> productList = new ArrayList<>();
 
-        // Produces a menu of the restaurant with prices.
+        // Puts the product name in a list and the products and prices in a HashMap.
         for (int i = 2; i < restaurant.size(); i++){
             String menu = restaurant.get(i).replaceAll("[-$].*","");
             Double prices = Double.parseDouble(restaurant.get(i).replaceAll("^.*[-$]",""));
@@ -218,7 +266,7 @@ public class DriverClass2 {
 
         Iterator<Entry<String, Double> > newIterator = menuPricesMap.entrySet().iterator();
 
-        // Prints menu of the selected restaurant.
+        // Produces a menu of the restaurant with prices.
         int i = 1;
         while (newIterator.hasNext()) {
             Entry<String, Double> iterMap = newIterator.next();
@@ -230,11 +278,24 @@ public class DriverClass2 {
         out.println("   " + i + ") No more");
 
         out.print("Please select: ");
-        selection = (Integer.parseInt(sc.nextLine()) - 1);
+        
+        input = sc.nextLine();
+            try {
+                selection = Integer.valueOf(input);
+            } catch (NumberFormatException e) {
+                while (selection < 1 && selection > i) {
+                    System.out.println("Error, please enter a number between 1 and " + i);
+                    System.out.println();
+                }
+                System.out.println("Error, please enter a number between 1 and " + i);
+                System.out.println();
+            }
+        selection = selection - 1;    
         if (selection == listSize){
-            o.setExit(exit);
+            exit = true;
             passingAList(selectedRestaurant);
             mainMenu();
+            new Orders(amount, itemPrice, product, exit);
         }
 
         out.print("Please enter amount: ");
@@ -243,9 +304,10 @@ public class DriverClass2 {
         itemPrice = menuPricesMap.get(productList.get(selection));
         product = productList.get(selection);
 
-        o.setPrice(itemPrice);    
-        o.setProduct(product);
-        o.setAmount(amount);
+        new Orders(amount, itemPrice, product, exit);
+        //o.setPrice(itemPrice);    
+        //o.setProduct(product);
+        //o.setAmount(amount);
 
         } while (selection != listSize);
         
@@ -254,17 +316,19 @@ public class DriverClass2 {
     // Receives the processed information from the orders from each restaurant. It stores it
     // in the List of ArrayLists in this class.
     public static void passingAList(String selectedRestaurant) throws IOException{
+
         Orders o = new Orders(selectedRestaurant);
+        ArrayList <String> eachOrder = new ArrayList<>();
+        eachOrder = (ArrayList<String>) List.copyOf(o.getTotalPerProdList());
         Billing2 b = new Billing2(selectedRestaurant);
         List <Billing2> eachBill = new ArrayList<>();
-        totalPerProdL = List.copyOf(o.getTotalPerProdList());
         double deliveryFee = b.getDeliveryFee();
         double totalProducts = b.getTotalProducts();
         double discount = b.getDiscount();
         double discountDelivFee = b.getDiscountDelivFee();
         eachBill.add(new Billing2(selectedRestaurant, deliveryFee, totalProducts, discount, discountDelivFee));
         finalBill.add(eachBill);
-
+        totalPerProdL.add(eachOrder);
     }
 
     // Transforms object of origin Billing to double in order to process account.
@@ -276,11 +340,12 @@ public class DriverClass2 {
     // Processes the orders and prints the final bill and billing details.
     public static void checkout() throws IOException{
         PrintStream out = System.out;
-        while (finalBill == null){
+        
+        while (finalBill.isEmpty()){
             out.println("Your order is empty");
             mainMenu();
         }
-        
+        //selectedRestaurant, deliveryFee, totalProducts, discount, discountDelivFee
         double orderPrice = 0.00; 
         double deliveryFee = 0.00; 
         double savings = 0.00;
@@ -296,18 +361,22 @@ public class DriverClass2 {
         out.println(lines);
 
         for (int i = 0; i < finalBill.size(); i++){
-            out.println(finalBill.get(i).get(0));
+            String name = finalBill.get(i).get(0).toString();
+            out.println(name);
             
-            int j = 5;
-            while ( j < totalPerProdL.size()){
-                out.printf(" %s %-25s$%5sn", totalPerProdL.get(j), totalPerProdL.get(j + 1), totalPerProdL.get(j + 2));
-                j = j + 3;
+            
+            for (int j = 0; j < totalPerProdL.size(); j++){
+                for (int g = 1; g < totalPerProdL.get(j).size(); g++){
+                    out.printf(" %s %-25s$%5sn", totalPerProdL.get(j).get(g), totalPerProdL.get(j).get(g + 1), totalPerProdL.get(j).get(g + 2));
+                    g = g + 3;
+                }
             }
+            
+            String eachOrderDelFee = finalBill.get(i).get(1).toString();
+            out.printf("Delivery fee%-25sn", eachOrderDelFee);
 
-            out.println(finalBill.get(i).get(1));
-
-            totalOrder += objectToDouble(finalBill.get(i).get(2));
             totalDelFee += objectToDouble(finalBill.get(i).get(1));
+            totalOrder += objectToDouble(finalBill.get(i).get(2));
             totalDiscounts += objectToDouble(finalBill.get(i).get(3));
             totalDiscDFee +=  objectToDouble(finalBill.get(i).get(4));    
         }

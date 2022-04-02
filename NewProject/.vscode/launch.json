@@ -1,0 +1,35 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Launch Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        },
+        {
+            "type": "java",
+            "name": "Launch DriverClass",
+            "request": "launch",
+            "mainClass": "DriverClass",
+            "projectName": "NewProject_9290f0bf"
+        },
+        {
+            "type": "java",
+            "name": "Launch DriverClass2",
+            "request": "launch",
+            "mainClass": "DriverClass2",
+            "projectName": "NewProject_9290f0bf"
+        },
+        {
+            "type": "java",
+            "name": "Launch Tryouts",
+            "request": "launch",
+            "mainClass": "Tryouts",
+            "projectName": "NewProject_9290f0bf"
+        }
+    ]
+}
