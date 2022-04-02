@@ -71,7 +71,12 @@ public class Billing2 {
 
     private void createBilling() throws IOException {
         HashMap<String,Double> discountMap = new HashMap<>();
-        discountMap.putAll(readDiscounts());
+        try{
+            discountMap.putAll(readDiscounts());
+        } catch (FileNotFoundException e){
+            System.out.println("The file could not be found");
+                e.printStackTrace();
+        }
         Orders o = new Orders(selectedRestaurant);
         List<String> totalPerProdList = List.copyOf(o.getTotalPerProdList());
         this.totalProducts = 0.00;
