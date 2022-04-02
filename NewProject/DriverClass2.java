@@ -13,7 +13,7 @@ import java.util.regex.Pattern;
 
 public class DriverClass2 {
     private static Scanner sc = new Scanner(System.in);
-    private static List<List<Billing2>> finalBill = new ArrayList<>();
+    private static List<List<String>> finalBill = new ArrayList<>();
     private static List<List<String>> totalPerProdL = new ArrayList<>();
     
     // Opens the program with a selection for the user to start using the interface.
@@ -330,10 +330,9 @@ public class DriverClass2 {
         selection = selection - 1;    
         
         out.print("Please enter amount: ");
-        //amount = Integer.parseInt(sc.nextLine());
         inputAmount = sc.nextLine();
             try {
-                amount = Integer.valueOf(input);
+                amount = Integer.valueOf(inputAmount);
             } catch (NumberFormatException e) {
                 while (amount < 0) {
                     System.out.println("Error, please enter 0 or more");
@@ -346,13 +345,11 @@ public class DriverClass2 {
         itemPrice = menuPricesMap.get(productList.get(selection));
         product = productList.get(selection);
 
-        //new Orders(amount, itemPrice, product, exit);
         o.setPrice(itemPrice);    
         o.setProduct(product);
         o.setAmount(amount);
         
         if (selection == listSize){
-            //exit = true;
             o.setExit(!exit);
             try {
                 passingAList(selectedRestaurant);
@@ -361,7 +358,6 @@ public class DriverClass2 {
                 System.out.println("The file could not be found");
                 e.printStackTrace();
             }
-            //new Orders(amount, itemPrice, product, exit);
         }
         
         } while (selection != listSize);
@@ -376,17 +372,8 @@ public class DriverClass2 {
         List<String> eachOrder = new ArrayList<>();
         eachOrder = List.copyOf(o.getTotalPerProdList());
         Billing2 b = new Billing2(selectedRestaurant);
-        List <Billing2> eachBill = new ArrayList<>();
-        double deliveryFee = b.getDeliveryFee();
-        double totalProducts = b.getTotalProducts();
-        double discount = b.getDiscount();
-        double discountDelivFee = b.getDiscountDelivFee();
-        try {
-            eachBill.add(new Billing2(selectedRestaurant, deliveryFee, totalProducts, discount, discountDelivFee));
-        } catch (FileNotFoundException e) {
-            System.out.println("The file could not be found");
-            e.printStackTrace();
-        }
+        List<String> eachBill = new ArrayList<>();
+        eachBill = List.copyOf(b.getEachBilling());
         try {
         finalBill.add(eachBill);
         totalPerProdL.add(eachOrder);
@@ -400,12 +387,6 @@ public class DriverClass2 {
                 e.printStackTrace();
             }
         }
-    }
-
-    // Transforms object of origin Billing to double in order to process account.
-    public static double objectToDouble(Object obj) {
-        String str = obj.toString();
-        return Double.valueOf(str);
     }
 
     // Processes the orders and prints the final bill and billing details.
@@ -428,7 +409,7 @@ public class DriverClass2 {
         out.println(lines);
 
         for (int i = 0; i < finalBill.size(); i++){
-            String name = finalBill.get(i).get(0).toString();
+            String name = finalBill.get(i).get(0);
             out.println(name);
             
             
@@ -441,18 +422,18 @@ public class DriverClass2 {
                 }
             }
             try{
-                Double eachOrderDelFee = objectToDouble(finalBill.get(i).get(1));
-            out.printf("Delivery fee%-25fn", eachOrderDelFee);
+                Double eachOrderDelFee = Double.parseDouble(finalBill.get(i).get(1));
+            out.printf("%-39s$%4.2f%n","Delivery fee", eachOrderDelFee);
             } catch (IndexOutOfBoundsException index){
                 System.out.println("Your order is empty");
                 index.printStackTrace();
             }
             
 
-            totalDelFee += objectToDouble(finalBill.get(i).get(1));
-            totalOrder += objectToDouble(finalBill.get(i).get(2));
-            totalDiscounts += objectToDouble(finalBill.get(i).get(3));
-            totalDiscDFee +=  objectToDouble(finalBill.get(i).get(4));    
+            totalDelFee += Double.parseDouble(finalBill.get(i).get(1));
+            totalOrder += Double.parseDouble(finalBill.get(i).get(2));
+            totalDiscounts += Double.parseDouble(finalBill.get(i).get(3));
+            totalDiscDFee +=  Double.parseDouble(finalBill.get(i).get(4));    
         }
 
         orderPrice = totalOrder - totalDiscounts; 
@@ -461,10 +442,10 @@ public class DriverClass2 {
         totalFinal = orderPrice + deliveryFee;
 
         out.println(lines);
-        out.printf("%-20s$%18.2f%n", "Order price:", orderPrice);
-        out.printf("%-20s$%18.2f%n", "Delivery Fee:", deliveryFee);
-        out.printf("%-20s$%18.2f%n", "You have saved:", savings);
-        out.printf("%-20s$%18.2f%n", "Total amount to pay:", totalFinal);
+        out.printf("%-39s$%4.2f%n", "Order price:", orderPrice);
+        out.printf("%-39s$%4.2f%n", "Delivery Fee:", deliveryFee);
+        out.printf("%-39s$%4.2f%n", "You have saved:", savings);
+        out.printf("%-39s$%4.2f%n", "Total amount to pay:", totalFinal);
         out.println(lines);
         out.println("Thanks for ordering with Melbourne Eats. Enjoy your meal.");
     }

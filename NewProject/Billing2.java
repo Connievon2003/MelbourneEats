@@ -15,24 +15,17 @@ public class Billing2 {
     private double discount;
     private double discountDelivFee;
     private int totalPerProdListSize;
+    private ArrayList<String> eachBilling;
 
-    public Billing2(String selectedRestaurant){
+    public Billing2(String selectedRestaurant) throws IOException{
         this.selectedRestaurant = selectedRestaurant;
-    }
-
-    public Billing2(String selectedRestaurant, double deliveryFee, 
-    double totalProducts, double discount, double discountDelivFee) throws IOException{ 
+        this.eachBilling = new ArrayList<>();
         try {
         	createBilling();
         } catch (FileNotFoundException e) {
             System.out.println("The file could not be found");
             e.printStackTrace();
         }
-        this.selectedRestaurant = selectedRestaurant;
-        this.deliveryFee = deliveryFee;
-        this.totalProducts = totalProducts;
-        this.discount = discount;
-        this.discountDelivFee = discountDelivFee;
     }
     
     // Processes the information from the discount document and puts it into a hashmap.
@@ -77,6 +70,7 @@ public class Billing2 {
             System.out.println("The file could not be found");
                 e.printStackTrace();
         }
+        this.eachBilling.add(this.selectedRestaurant);
         Orders o = new Orders(selectedRestaurant);
         List<String> totalPerProdList = List.copyOf(o.getTotalPerProdList());
         this.totalProducts = 0.00;
@@ -84,30 +78,34 @@ public class Billing2 {
 
         int i = 0;
         while (i < totalPerProdList.size()){
-            this.totalProducts += Double.parseDouble(totalPerProdList.get(i + 2));
+            totalProducts += Double.parseDouble(totalPerProdList.get(i + 2));
             i = i + 3;
         }
 
-        this.deliveryFee = this.totalProducts * discountMap.get("Delivery cost");
+        deliveryFee = this.totalProducts * discountMap.get("Delivery cost");
+        eachBilling.add(Double.toString(deliveryFee));
+        eachBilling.add(Double.toString(totalProducts));
 
-        totalPurchaseRest = this.totalProducts + this.deliveryFee;
+        totalPurchaseRest = totalProducts + deliveryFee;
         
         if (totalPurchaseRest < 10.00){
-            this.discount = totalProducts * discountMap.get("from value 0-10");
-            this.discountDelivFee = this.deliveryFee * discountMap.get("from value 0-10");
+            discount = totalProducts * discountMap.get("from value 0-10");
+            discountDelivFee = deliveryFee * discountMap.get("from value 0-10");
         } 
         else if (10.00 <= totalPurchaseRest && totalPurchaseRest < 20.00){
-            this.discount = totalProducts * discountMap.get("from value 10-20");
-            this.discountDelivFee = this.deliveryFee * discountMap.get("from value 10-20");
+            discount = totalProducts * discountMap.get("from value 10-20");
+            discountDelivFee = deliveryFee * discountMap.get("from value 10-20");
         }
         else if (20.00 <= totalPurchaseRest && totalPurchaseRest < 30.00){
-            this.discount = totalProducts * discountMap.get("from value 20-30");
-            this.discountDelivFee = this.deliveryFee * discountMap.get("from value 20-30");
+            discount = totalProducts * discountMap.get("from value 20-30");
+            discountDelivFee = deliveryFee * discountMap.get("from value 20-30");
         }
         else{
-            this.discount = totalProducts * discountMap.get("from value 30-");
-            this.discountDelivFee = this.deliveryFee * discountMap.get("from value 20-30");
+            discount = totalProducts * discountMap.get("from value 30-");
+            discountDelivFee = deliveryFee * discountMap.get("from value 20-30");
         }
+        this.eachBilling.add(Double.toString(discount));
+        this.eachBilling.add(Double.toString(discountDelivFee));
     }
     
     public String getSelectedRestaurant() {
@@ -128,4 +126,61 @@ public class Billing2 {
     public int getTotalPerProdListSize() {
         return totalPerProdListSize;
     }
+
+    /**
+     * @param selectedRestaurant the selectedRestaurant to set
+     */
+    public void setSelectedRestaurant(String selectedRestaurant) {
+        this.selectedRestaurant = selectedRestaurant;
+    }
+
+    /**
+     * @param deliveryFee the deliveryFee to set
+     */
+    public void setDeliveryFee(double deliveryFee) {
+        this.deliveryFee = deliveryFee;
+    }
+
+    /**
+     * @param totalProducts the totalProducts to set
+     */
+    public void setTotalProducts(double totalProducts) {
+        this.totalProducts = totalProducts;
+    }
+
+    /**
+     * @param discount the discount to set
+     */
+    public void setDiscount(double discount) {
+        this.discount = discount;
+    }
+
+    /**
+     * @param discountDelivFee the discountDelivFee to set
+     */
+    public void setDiscountDelivFee(double discountDelivFee) {
+        this.discountDelivFee = discountDelivFee;
+    }
+
+    /**
+     * @param totalPerProdListSize the totalPerProdListSize to set
+     */
+    public void setTotalPerProdListSize(int totalPerProdListSize) {
+        this.totalPerProdListSize = totalPerProdListSize;
+    }
+
+    /**
+     * @return ArrayList<String> return the eachBill
+     */
+    public List<String> getEachBilling() {
+        return eachBilling;
+    }
+
+    /**
+     * @param eachBill the eachBill to set
+     */
+    public void setEachBilling(List<String> eachBill) {
+        this.eachBilling = (ArrayList<String>) eachBill;
+    }
+
 }
