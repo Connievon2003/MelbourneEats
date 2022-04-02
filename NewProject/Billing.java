@@ -10,23 +10,23 @@ import java.util.Map;
 
 public class Billing {
     private String selectedRestaurant;
-    private int amount;
+    /*private int amount;
     private double price;
     private String product;
     private HashMap <String, Double> productsPrice;
-    private HashMap <String, Integer> productAmount;
+    private HashMap <String, Integer> productAmount;*/
     private double deliveryFee;
     private double totalProducts;
     private double discount;
     private double discountDelivFee;
-    private ArrayList<String> totalPerProdList;
+    //private ArrayList<String> totalPerProdList;
 
     public Billing(String selectedRestaurant){
         this.selectedRestaurant = selectedRestaurant;
-        this.totalPerProdList = new ArrayList<>();
+        //this.totalPerProdList = new ArrayList<>();
     }
 
-    public Billing(int amount, double price, String product){
+    /*public Billing(int amount, double price, String product){
         calculations();
         this.amount = amount;
         this.price = price;
@@ -34,7 +34,7 @@ public class Billing {
         productsPrice = new HashMap<>();
         productAmount = new HashMap<>();
 
-    }
+    }*/
 
     public Billing(String selectedRestaurant, double deliveryFee, 
     double totalProducts, double discount, double discountDelivFee) throws IOException{ 
@@ -82,24 +82,24 @@ public class Billing {
     }
 
     // Receives the product selection from the Driver Class, and stores it in two hashmaps.
-    private void calculations(){ 
+    /*private void calculations(){ 
         productsPrice.put(this.product, this.price);
         productAmount.put(this.product, this.amount);
-    }
+    }*/
 
     // Processes the user input stored in the hashmaps, and creates an ArrayList with the
     // information of the bill for a selected restaurant.
     private void createBilling() throws IOException {
         HashMap<String,Double> discountMap = new HashMap<>();
         discountMap.putAll(readDiscounts());
-        this.totalProducts = 0.00;
+        //this.totalProducts = 0.00;
         double totalPurchaseRest = 0.00;
 
         /*HashMap <String, Double> productsPrice = new HashMap<>();
         HashMap <String, Integer> productAmount = new HashMap<>();
         productsPrice.put(this.product, this.price);
-        productAmount.put(this.product, this.amount);*/
-
+        productAmount.put(this.product, this.amount);
+        
         productsPrice.forEach ((key, value) -> {
             int numProd;
             double costPerProduct;
@@ -119,7 +119,8 @@ public class Billing {
                 this.totalProducts += costPerProduct;
             }
             
-        });
+        });*/
+
 
         this.deliveryFee = totalProducts * discountMap.get("Delivery cost");
 
@@ -146,7 +147,7 @@ public class Billing {
     public String getSelectedRestaurant() {
         return selectedRestaurant;
     }
-    public double getPrice() {
+    /*public double getPrice() {
         return price;
     }
     public String getProduct() {
@@ -163,7 +164,7 @@ public class Billing {
     }
     public void setAmount(int amount) {
         this.amount = amount;
-    }
+    }*/
     public double getDeliveryFee() {
         return deliveryFee;
     }
@@ -176,7 +177,7 @@ public class Billing {
     public double getDiscountDelivFee() {
         return discountDelivFee;
     }
-    public List<String> getTotalPerProdList() {
+    /*public List<String> getTotalPerProdList() {
         return totalPerProdList;
-    }
+    }*/
 }

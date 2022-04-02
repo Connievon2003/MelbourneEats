@@ -12,7 +12,7 @@ import java.util.regex.Pattern;
 
 public class DriverClass2 {
     private static Scanner sc = new Scanner(System.in);
-    private static List<List<Billing>> finalBill = new ArrayList<>();
+    private static List<List<Billing2>> finalBill = new ArrayList<>();
     private static List<String> totalPerProdL = new ArrayList<>();
     
     // Opens the program with a selection for the user to start using the interface.
@@ -93,7 +93,7 @@ public class DriverClass2 {
     // Receives selection from searchCat(), and finds the restaurants that fall into the 
     // category. Prints a list of the selected restaurants and receives order details.
     public static void selectRestCat(String option) throws IOException{
-        Restaurants2 r = new Restaurants2();
+        Restaurants r = new Restaurants();
         Map<String,String> catMap = new HashMap<>();
         catMap.putAll(r.getRestCategoriesMap());
         int selection;
@@ -101,6 +101,7 @@ public class DriverClass2 {
         List<String> restNamesPositions = new ArrayList<>();
         Iterator<Entry<String, String>> newIterator = catMap.entrySet().iterator();
 
+        // Selects all the restaurants that fall in the category selected in searchCat().
         int i = 1;
         while (newIterator.hasNext()) {
             Entry<String, String> iterMap = newIterator.next();
@@ -130,7 +131,7 @@ public class DriverClass2 {
     // User selects a restaurant by name with some input that might be found in the restaurant
     // name.
     public static void searchByRest() throws IOException{
-        Restaurants2 r = new Restaurants2();
+        Restaurants r = new Restaurants();
         
         java.util.List<String> restNames = List.copyOf(r.getRestNames());
 
@@ -149,6 +150,7 @@ public class DriverClass2 {
 
         ArrayList<String> restNamesPositions = new ArrayList<>();
 
+        // Searches througha list of restaurant names for a matching name.
         AtomicInteger i = new AtomicInteger(1);
         Pattern pattern = Pattern.compile(option,Pattern.CASE_INSENSITIVE);
         for(String names : restNames){
@@ -175,8 +177,8 @@ public class DriverClass2 {
     // word. Prints a list of the selected restaurants and receives order details.
     public static void restMenus(String selectedRestaurant) throws IOException {
         
-        Restaurants2 r = new Restaurants2();
-        Billing b = new Billing(selectedRestaurant);
+        Restaurants r = new Restaurants();
+        Orders o = new Orders(selectedRestaurant);
         
         java.util.List<ArrayList<String>> restList = List.copyOf(r.getRestaurantL());
         
@@ -187,7 +189,10 @@ public class DriverClass2 {
         int listSize;
         Double itemPrice;
         String product;
+        boolean exit = true;
 
+        // Searches through an ArrayList of resturant names, and selects the menu from
+        // the one that corresponds with the search.
         ArrayList<String> restaurant = new ArrayList<>();
         HashMap<String,Double> menuPricesMap = new HashMap<>();
         for (int i = 0; i < restList.size(); i++){
@@ -197,6 +202,7 @@ public class DriverClass2 {
         }
         List<String> productList = new ArrayList<>();
 
+        // Produces a menu of the restaurant with prices.
         for (int i = 2; i < restaurant.size(); i++){
             String menu = restaurant.get(i).replaceAll("[-$].*","");
             Double prices = Double.parseDouble(restaurant.get(i).replaceAll("^.*[-$]",""));
@@ -212,6 +218,7 @@ public class DriverClass2 {
 
         Iterator<Entry<String, Double> > newIterator = menuPricesMap.entrySet().iterator();
 
+        // Prints menu of the selected restaurant.
         int i = 1;
         while (newIterator.hasNext()) {
             Entry<String, Double> iterMap = newIterator.next();
@@ -225,6 +232,7 @@ public class DriverClass2 {
         out.print("Please select: ");
         selection = (Integer.parseInt(sc.nextLine()) - 1);
         if (selection == listSize){
+            o.setExit(exit);
             passingAList(selectedRestaurant);
             mainMenu();
         }
@@ -234,26 +242,27 @@ public class DriverClass2 {
 
         itemPrice = menuPricesMap.get(productList.get(selection));
         product = productList.get(selection);
-        
-        b.setPrice(itemPrice);    
-        b.setProduct(product);
-        b.setAmount(amount);
+
+        o.setPrice(itemPrice);    
+        o.setProduct(product);
+        o.setAmount(amount);
 
         } while (selection != listSize);
-
+        
     }
 
     // Receives the processed information from the orders from each restaurant. It stores it
     // in the List of ArrayLists in this class.
     public static void passingAList(String selectedRestaurant) throws IOException{
-        Billing b = new Billing(selectedRestaurant);
-        List <Billing> eachBill = new ArrayList<>();
-        totalPerProdL = List.copyOf(b.getTotalPerProdList());
+        Orders o = new Orders(selectedRestaurant);
+        Billing2 b = new Billing2(selectedRestaurant);
+        List <Billing2> eachBill = new ArrayList<>();
+        totalPerProdL = List.copyOf(o.getTotalPerProdList());
         double deliveryFee = b.getDeliveryFee();
         double totalProducts = b.getTotalProducts();
         double discount = b.getDiscount();
         double discountDelivFee = b.getDiscountDelivFee();
-        eachBill.add(new Billing(selectedRestaurant, deliveryFee, totalProducts, discount, discountDelivFee));
+        eachBill.add(new Billing2(selectedRestaurant, deliveryFee, totalProducts, discount, discountDelivFee));
         finalBill.add(eachBill);
 
     }
@@ -289,8 +298,8 @@ public class DriverClass2 {
         for (int i = 0; i < finalBill.size(); i++){
             out.println(finalBill.get(i).get(0));
             
-            int j = 1;
-            while ( j < (totalPerProdL.size())){
+            int j = 5;
+            while ( j < totalPerProdL.size()){
                 out.printf(" %s %-25s$%5sn", totalPerProdL.get(j), totalPerProdL.get(j + 1), totalPerProdL.get(j + 2));
                 j = j + 3;
             }

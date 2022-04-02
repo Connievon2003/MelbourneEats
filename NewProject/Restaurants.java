@@ -3,13 +3,13 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.*;
 
-public class Restaurants2 {
+public class Restaurants {
 	private ArrayList<ArrayList<String>> restaurantL;
 	private ArrayList<String> restNamesList;
 	private HashMap<String,String> restCategoriesMap;
 	
 
-	public Restaurants2() throws IOException{
+	public Restaurants() throws IOException{
 		this.restaurantL = new ArrayList<>();
 		this.restCategoriesMap = new HashMap<>();
 		this.restNamesList = new ArrayList<>();
