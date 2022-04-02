@@ -1,3 +1,4 @@
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.util.ArrayList;
@@ -46,13 +47,23 @@ public class DriverClass2 {
 
             switch (selection) {
                 case 1:
-                    searchCat();
+                    try {
+                        searchCat();
+                    } catch (FileNotFoundException e) {
+                        System.out.println("The file could not be found");
+                        e.printStackTrace();
+                    }
                     break;
                 case 2:
-                    searchByRest();
+                    try {
+                        searchByRest();
+                    } catch (FileNotFoundException e) {
+                        System.out.println("The file could not be found");
+                        e.printStackTrace();
+                    }
                     break;
                 case 3:
-                    checkout();
+                        checkout();
                     break;
                 case 4:
                     out.println("Exiting the program...");
@@ -102,7 +113,12 @@ public class DriverClass2 {
         }else if (selection == 3) {
             option = "Fastfood";
         }else if (selection == 4) {
-            mainMenu();
+            try {
+                mainMenu();
+            } catch (FileNotFoundException e) {
+                System.out.println("The file could not be found");
+                e.printStackTrace();
+            }
         }else{
             out.println("Please select a valid menu option.");
         }
@@ -155,11 +171,21 @@ public class DriverClass2 {
         selection = selection - 1;
 
         if (selection < listSize){
-            restMenus(restNamesPositions.get(selection));
+            try {
+                restMenus(restNamesPositions.get(selection));
+            } catch (FileNotFoundException e) {
+                System.out.println("The file could not be found");
+                e.printStackTrace();
+            }
             
         }
         else if (selection == listSize){
-            mainMenu();
+            try {
+                mainMenu();
+            } catch (FileNotFoundException e) {
+                System.out.println("The file could not be found");
+                e.printStackTrace();
+            }
         }
     }
 
@@ -213,19 +239,28 @@ public class DriverClass2 {
         selection = selection - 1;
         
         if (selection < listSize){
-            restMenus(restNamesPositions.get(selection));
+            try {
+                restMenus(restNamesPositions.get(selection));
+            } catch (FileNotFoundException e) {
+                System.out.println("The file could not be found");
+                e.printStackTrace();
+            }
         }
         else if (selection == listSize){
-            mainMenu();
+            try {
+                mainMenu();
+            } catch (FileNotFoundException e) {
+                System.out.println("The file could not be found");
+                e.printStackTrace();
+            }
         }
     }
     
     // Receives selection from searchByRest(), and finds the restaurant that contains that
     // word. Prints a list of the selected restaurants and receives order details.
-    public static void restMenus(String selectedRestaurant) throws IOException {
+    public static void restMenus(String selectedRestaurant) throws IOException  {
         
         Restaurants r = new Restaurants();
-        //Orders o = new Orders();
         
         java.util.List<ArrayList<String>> restList = List.copyOf(r.getRestaurantL());
         
@@ -293,8 +328,13 @@ public class DriverClass2 {
         selection = selection - 1;    
         if (selection == listSize){
             exit = true;
-            passingAList(selectedRestaurant);
-            mainMenu();
+            try {
+                passingAList(selectedRestaurant);
+                mainMenu();
+            } catch (FileNotFoundException e) {
+                System.out.println("The file could not be found");
+                e.printStackTrace();
+            }
             new Orders(amount, itemPrice, product, exit);
         }
 
@@ -326,9 +366,25 @@ public class DriverClass2 {
         double totalProducts = b.getTotalProducts();
         double discount = b.getDiscount();
         double discountDelivFee = b.getDiscountDelivFee();
-        eachBill.add(new Billing2(selectedRestaurant, deliveryFee, totalProducts, discount, discountDelivFee));
+        try {
+            eachBill.add(new Billing2(selectedRestaurant, deliveryFee, totalProducts, discount, discountDelivFee));
+        } catch (FileNotFoundException e) {
+            System.out.println("The file could not be found");
+            e.printStackTrace();
+        }
+        try {
         finalBill.add(eachBill);
         totalPerProdL.add(eachOrder);
+        } catch (NullPointerException n) {
+            System.out.println("The order could not be found");
+            n.printStackTrace();
+            try {
+                mainMenu();
+            } catch (FileNotFoundException e) {
+                System.out.println("The file could not be found");
+                e.printStackTrace();
+            }
+        }
     }
 
     // Transforms object of origin Billing to double in order to process account.
@@ -338,13 +394,9 @@ public class DriverClass2 {
     }
 
     // Processes the orders and prints the final bill and billing details.
-    public static void checkout() throws IOException{
+    public static void checkout(){
         PrintStream out = System.out;
-        
-        while (finalBill.isEmpty()){
-            out.println("Your order is empty");
-            mainMenu();
-        }
+
         //selectedRestaurant, deliveryFee, totalProducts, discount, discountDelivFee
         double orderPrice = 0.00; 
         double deliveryFee = 0.00; 
@@ -366,7 +418,8 @@ public class DriverClass2 {
             
             
             for (int j = 0; j < totalPerProdL.size(); j++){
-                for (int g = 1; g < totalPerProdL.get(j).size(); g++){
+                int g = 1;
+                while ( g < totalPerProdL.get(j).size()){
                     out.printf(" %s %-25s$%5sn", totalPerProdL.get(j).get(g), totalPerProdL.get(j).get(g + 1), totalPerProdL.get(j).get(g + 2));
                     g = g + 3;
                 }

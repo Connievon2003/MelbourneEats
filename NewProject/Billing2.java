@@ -22,7 +22,6 @@ public class Billing2 {
 
     public Billing2(String selectedRestaurant, double deliveryFee, 
     double totalProducts, double discount, double discountDelivFee) throws IOException{ 
-        createBilling();
         try {
         	createBilling();
         } catch (FileNotFoundException e) {
