@@ -126,61 +126,7 @@ public class Billing2 {
     public int getTotalPerProdListSize() {
         return totalPerProdListSize;
     }
-
-    /**
-     * @param selectedRestaurant the selectedRestaurant to set
-     */
-    public void setSelectedRestaurant(String selectedRestaurant) {
-        this.selectedRestaurant = selectedRestaurant;
-    }
-
-    /**
-     * @param deliveryFee the deliveryFee to set
-     */
-    public void setDeliveryFee(double deliveryFee) {
-        this.deliveryFee = deliveryFee;
-    }
-
-    /**
-     * @param totalProducts the totalProducts to set
-     */
-    public void setTotalProducts(double totalProducts) {
-        this.totalProducts = totalProducts;
-    }
-
-    /**
-     * @param discount the discount to set
-     */
-    public void setDiscount(double discount) {
-        this.discount = discount;
-    }
-
-    /**
-     * @param discountDelivFee the discountDelivFee to set
-     */
-    public void setDiscountDelivFee(double discountDelivFee) {
-        this.discountDelivFee = discountDelivFee;
-    }
-
-    /**
-     * @param totalPerProdListSize the totalPerProdListSize to set
-     */
-    public void setTotalPerProdListSize(int totalPerProdListSize) {
-        this.totalPerProdListSize = totalPerProdListSize;
-    }
-
-    /**
-     * @return ArrayList<String> return the eachBill
-     */
     public List<String> getEachBilling() {
         return eachBilling;
     }
-
-    /**
-     * @param eachBill the eachBill to set
-     */
-    public void setEachBilling(List<String> eachBill) {
-        this.eachBilling = (ArrayList<String>) eachBill;
-    }
-
 }
